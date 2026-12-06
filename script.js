@@ -220,7 +220,7 @@ const caseStudies = {
     sections: [
       {
         label: 'The Challenge (Concept Brief)',
-        text: 'Concept brief: 62–74% of calls to small businesses go unanswered, and patients say so in public reviews — "never answer the phone", "no one called back". Every missed call is a booking that quietly goes to a competitor.'
+        text: 'Concept brief: 37% of salon & spa calls go unanswered, and 82% of those misses happen during business hours (Zenoti, 2025) — and patients say so in public reviews: "never answer the phone", "no one called back". Every missed call is a booking that quietly goes to a competitor.'
       },
       {
         label: 'Solution',
