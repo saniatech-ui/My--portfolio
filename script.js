@@ -212,6 +212,29 @@ const caseStudies = {
         text: 'Real-time JavaScript search and category filtering, benefit-driven product copywriting, responsive card grid, and conversion-focused affiliate UX.'
       }
     ]
+  },
+  nevermiss: {
+    badge: 'AI Automation & Python · Concept Demo 07',
+    title: 'Never-Miss System — AI Enquiry Assistant for Clinics & Salons',
+    liveUrl: 'https://saniasarwar.vercel.app/never-miss/',
+    sections: [
+      {
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: 62–74% of calls to small businesses go unanswered, and patients say so in public reviews — "never answer the phone", "no one called back". Every missed call is a booking that quietly goes to a competitor.'
+      },
+      {
+        label: 'Solution',
+        text: 'A system I set up for clinics and salons: when a call or message is missed, the customer instantly gets a WhatsApp/text reply, an AI assistant answers common questions (timings, prices, services) and helps them book, unanswered enquiries get automatic follow-ups, and the owner receives a simple morning report of every enquiry and booking request.'
+      },
+      {
+        label: 'What This Demo Shows',
+        text: 'A concept demo page with a full sample booking conversation and a sample morning report — exactly how the system would work for your clinic or salon. Sample data only; not a live client system.'
+      },
+      {
+        label: 'Architecture & Stack',
+        text: 'Python automation, WhatsApp messaging flows, AI chat assistant, follow-up sequences, and plain-language daily reporting — set up and written by me, no app for your team to learn.'
+      }
+    ]
   }
 };
 
