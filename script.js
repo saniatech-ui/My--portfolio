@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sania Sarwar — Executive Portfolio Interactive Engine (script.js)
    Handles: Spotlight Tracking, Reveal Animations, 6-Project Filter System,
-            Case Study Dossier Modals, Copywriting Sample Modals, & Dispatch
+            Demo Dossier Modals, Copywriting Sample Modals, & Dispatch
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  // 4. Category Filter Logic for the 6 Flagship Projects
+  // 4. Category Filter Logic for the 6 Concept Demo Projects
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -73,24 +73,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 5. Full Case Study Dossier Data (Exact 6 Flagship Projects)
+// 5. Full Demo Dossier Data (6 Concept Demo Projects)
 const caseStudies = {
   pulsemetrics: {
-    badge: 'Python & SaaS Analytics · Case Study 01',
+    badge: 'Python & SaaS Analytics · Concept Demo 01',
     title: 'PulseMetrics AI — Automated Website SEO & Business Data Engine',
     liveUrl: 'https://pulsemetrics-ai.vercel.app/',
     sections: [
       {
-        label: 'Problem',
-        text: 'E-commerce brands and marketing agencies waste hours manually cleaning messy CSV funnels and auditing websites for technical SEO and conversion gaps.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: e-commerce brands and marketing agencies waste hours manually cleaning messy CSV data and auditing websites for technical SEO and conversion gaps — this demo imagines a tool that does that work automatically.'
       },
       {
         label: 'Solution',
         text: 'Engineered a dual-mode intelligence platform combining a Python Pandas/BeautifulSoup4 audit pipeline with real-time client-side CSV parsing, interactive Chart.js visualizations, and direct-response copy diagnostics.'
       },
       {
-        label: 'Result',
-        text: 'Turns raw multi-channel datasets and live URLs into instant, exportable executive JSON/CSV growth reports in seconds.'
+        label: 'What This Demo Shows',
+        text: 'A working SEO & CSV audit flow: paste a live URL or upload a CSV and get exportable JSON/CSV reports in seconds — the exact kind of data tool I can build for a client’s business.'
       },
       {
         label: 'Architecture & Stack',
@@ -99,21 +99,21 @@ const caseStudies = {
     ]
   },
   '2bvision': {
-    badge: 'Enterprise B2B & Tech · Case Study 02',
+    badge: 'Enterprise B2B & Tech · Concept Demo 02',
     title: '2B Vision Technologies — Global Enterprise B2B Software & LIS Portal',
     liveUrl: 'https://2b-vision-technologies-one.vercel.app/',
     sections: [
       {
-        label: 'Problem',
-        text: 'An established 150+ engineer software house needed an authoritative global web presence capable of converting US and international enterprise leads into qualified technical consultations.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: a growing software house needs an authoritative global web presence that turns US and international visitors into qualified technical consultations, instead of a dated, static brochure site.'
       },
       {
         label: 'Solution',
-        text: 'Architected a Midnight Obsidian & Sovereign Gold B2B portal featuring executive positioning, verified global client endorsements, and an interactive Project & Team Scope Configurator with direct WhatsApp RFP routing.'
+        text: 'Architected a Midnight Obsidian & Sovereign Gold B2B portal featuring executive positioning, sample endorsement sections written as demo content, and an interactive Project & Team Scope Configurator with direct WhatsApp enquiry routing.'
       },
       {
-        label: 'Result',
-        text: 'Replaced static service pages with an interactive solution-scoping experience that pre-qualifies enterprise budgets and timelines before the first call.'
+        label: 'What This Demo Shows',
+        text: 'An interactive solution-scoping experience that asks visitors about budget and timeline before the first call — a pattern any B2B firm can use to pre-qualify enquiries instead of relying on static service pages.'
       },
       {
         label: 'Architecture & Stack',
@@ -122,21 +122,21 @@ const caseStudies = {
     ]
   },
   smartrealestate: {
-    badge: 'Luxury Real Estate & FinTech UI · Case Study 03',
+    badge: 'Luxury Real Estate & FinTech UI · Concept Demo 03',
     title: 'Smart Real Estate Lahore — Luxury Property & Overseas Investment Portal',
     liveUrl: 'https://smart-real-estate-lahore.vercel.app/',
     sections: [
       {
-        label: 'Problem',
-        text: 'Overseas Pakistani investors (UK, USA, UAE) needed transparent ground-reality valuations, PKR/USD/AED currency clarity, and projected return modeling before investing in DHA Lahore.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: overseas Pakistani investors (UK, USA, UAE) researching DHA Lahore property need currency clarity in PKR/USD/AED and a way to model projected returns before committing.'
       },
       {
         label: 'Solution',
         text: 'Built an architectural limestone-and-bronze luxury property portal featuring a live PKR/USD/AED currency switcher, multi-parameter asset filtering, HD YouTube site walkthrough integration, and an interactive 1–5 year Capital Appreciation & Rental Yield Simulator.'
       },
       {
-        label: 'Result',
-        text: 'Streamlined high-ticket investor discovery and direct CEO WhatsApp advisory bookings across international currencies.'
+        label: 'What This Demo Shows',
+        text: 'A working multi-currency switcher and an interactive 1–5 year Capital Appreciation & Rental Yield Simulator, with WhatsApp advisory contact built in — the features a real agency website would ship with.'
       },
       {
         label: 'Architecture & Stack',
@@ -145,21 +145,21 @@ const caseStudies = {
     ]
   },
   dreamsmile: {
-    badge: 'Healthcare & Local Conversion · Case Study 04',
+    badge: 'Healthcare & Local Conversion · Concept Demo 04',
     title: 'Dream Smile Dental Clinic — Boutique Clinical Wellness & Cosmetic Dentistry',
     liveUrl: 'https://dream-smile-clinic-five.vercel.app/',
     sections: [
       {
-        label: 'Problem',
-        text: 'High-intent dental patients searching on mobile faced friction finding clear procedure details and booking consultations directly with the lead clinician.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: dental patients searching on mobile often cannot quickly find clear procedure details or an easy way to book a consultation with the lead clinician.'
       },
       {
         label: 'Solution',
-        text: 'Designed a calm Botanical Emerald & Alabaster clinical wellness experience spotlighting Dr. Arfeen Kiran (BDS, RDS), filterable cosmetic/restorative treatments, verified Google reviews, and 2-click WhatsApp slot reservation.'
+        text: 'Designed a calm Botanical Emerald & Alabaster clinical wellness experience spotlighting the lead clinician, with filterable cosmetic/restorative treatments, a sample patient-reviews section written as demo content, and 2-click WhatsApp slot reservation.'
       },
       {
-        label: 'Result',
-        text: 'Eliminated booking friction with transparent treatment positioning and instant mobile appointment routing.'
+        label: 'What This Demo Shows',
+        text: 'Transparent treatment positioning and instant mobile appointment routing via WhatsApp — showing how a real clinic website removes booking friction for patients.'
       },
       {
         label: 'Architecture & Stack',
@@ -168,21 +168,21 @@ const caseStudies = {
     ]
   },
   saadia: {
-    badge: 'Luxury Bridal & Editorial · Case Study 05',
+    badge: 'Luxury Bridal & Editorial · Concept Demo 05',
     title: 'Saadia’s Studio & Salon — Haute Couture Bridal Atelier',
     liveUrl: 'https://saadia-studio-salon.vercel.app/',
     sections: [
       {
-        label: 'Problem',
-        text: 'A premier Johar Town bridal studio with 530+ verified reviews needed an elevated digital flagship reflecting its bespoke couture artistry rather than a generic salon template.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: a Johar Town bridal studio needs a website that reflects bespoke couture artistry rather than a generic salon template.'
       },
       {
         label: 'Solution',
         text: 'Crafted a dark-velvet and rose-champagne editorial experience featuring an asymmetric atelier story, filterable couture service menu, curated bridal lookbook, and a custom bridal date reservation modal.'
       },
       {
-        label: 'Result',
-        text: 'Elevated brand perception to a $2,500+ luxury standard with effortless mobile date inquiries.'
+        label: 'What This Demo Shows',
+        text: 'A luxury editorial layout, a filterable service menu and bridal lookbook, and a custom date reservation modal — the standard of presentation a high-end salon website can be built to.'
       },
       {
         label: 'Architecture & Stack',
@@ -191,21 +191,21 @@ const caseStudies = {
     ]
   },
   techvault: {
-    badge: 'Product Discovery & Affiliate UX · Case Study 06',
+    badge: 'Product Discovery & Affiliate UX · Concept Demo 06',
     title: 'TechVault AI — Curated AI Tools & Tech Hardware Discovery Platform',
     liveUrl: 'https://saniatech-ui.github.io/techvault-ai/',
     sections: [
       {
-        label: 'Problem',
-        text: 'Creators and remote founders struggle to compare high-ROI AI software and creator hardware without sifting through cluttered review blogs.'
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: creators and remote founders struggle to compare AI software and creator hardware without sifting through cluttered review blogs.'
       },
       {
         label: 'Solution',
         text: 'Built a fast, category-filtered discovery directory with real-time search, scannable benefit-led product breakdowns, and streamlined buyer action flows.'
       },
       {
-        label: 'Result',
-        text: 'Delivers a clean, high-converting product discovery experience tailored for US and UK tech buyers.'
+        label: 'What This Demo Shows',
+        text: 'A live, category-filtered product directory with real-time search and benefit-led product breakdowns — my own running project, built and updated by hand.'
       },
       {
         label: 'Architecture & Stack',
@@ -312,7 +312,7 @@ function openCaseStudyModal(key) {
 
   modalFooter.innerHTML = `
     <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-xs hover:bg-champagneLight transition-all">
-      <span>View Live Project ↗</span>
+      <span>View Live Demo ↗</span>
     </a>
     <button type="button" onclick="closeDetailModal()" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-silver hover:text-cream transition-colors">Close</button>
   `;
