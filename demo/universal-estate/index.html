@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniVersaL Estate — DHA Phase 5, Karachi | Buy, Sell &amp; Rent Property</title>
+<meta name="description" content="UniVersaL Estate, DHA Phase 5 Karachi — houses, plots and apartments for buying, selling and renting in DHA Karachi. Message us on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2040; --navy-2:#16294f; --gold:#c9a227; --gold-soft:#f3e9c8;
+    --ink:#1c2433; --muted:#5b6575; --line:#e6e2d5; --bg:#faf8f2; --white:#fff;
+    --green:#25d366; --radius:16px;
+    --shadow:0 10px 30px rgba(15,32,64,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3{font-family:'Manrope',sans-serif;line-height:1.15;color:var(--navy)}
+  img{display:block;max-width:100%}
+  a{text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .section{padding:72px 0}
+  .section-alt{background:#fff}
+  .section-title{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;margin-bottom:10px}
+  .section-sub{color:var(--muted);max-width:640px;margin-bottom:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:.2s}
+  .btn-gold{background:var(--gold);color:#1a1405}
+  .btn-gold:hover{background:#b8931f}
+  .btn-whatsapp{background:var(--green);color:#fff}
+  .btn-whatsapp:hover{background:#1fb857}
+  .btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+  .btn-ghost:hover{background:var(--navy);color:#fff}
+  .btn-ghost-light{border-color:rgba(255,255,255,.7);color:#fff}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.14)}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--navy)}
+  .logo-mark{width:42px;height:42px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none}
+  .logo-text{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.12rem;line-height:1.1}
+  .logo-text small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .header-nav{display:flex;gap:26px;font-weight:600;font-size:.92rem}
+  .header-nav a{color:var(--navy)}
+  .header-nav a:hover{color:var(--gold)}
+  .btn-small{padding:10px 18px;font-size:.88rem}
+  @media(max-width:820px){.header-nav{display:none}}
+
+  /* Hero */
+  .hero{position:relative;min-height:600px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,45,.55) 0%,rgba(10,22,45,.35) 45%,rgba(10,22,45,.88) 100%)}
+  .hero-content{position:relative;padding:90px 20px 56px;width:100%}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-size:.86rem;font-weight:600;margin-bottom:18px}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;max-width:640px}
+  .hero h1 span{color:var(--gold)}
+  .hero-sub{color:rgba(255,255,255,.88);max-width:560px;margin:16px 0 26px;font-size:1.05rem}
+  .search-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;max-width:820px;color:var(--ink)}
+  .search-tabs{display:flex;gap:6px;padding:6px 6px 10px}
+  .tab{border:0;background:#eef0f4;color:var(--navy);font-weight:700;font-size:.92rem;padding:9px 22px;border-radius:999px;cursor:pointer;font-family:'Manrope',sans-serif}
+  .tab.active{background:var(--navy);color:#fff}
+  .search-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px}
+  .search-row select,.search-row input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:.95rem;font-family:inherit;color:var(--ink);background:#fff}
+  .search-row select:focus,.search-row input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .search-note{font-size:.8rem;color:var(--muted);padding:10px 8px 4px}
+  @media(max-width:720px){.search-row{grid-template-columns:1fr 1fr}.search-row .btn{grid-column:1/-1;justify-content:center}}
+
+  /* Trust strip */
+  .trust{margin-top:-1px}
+  .trust-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+  .trust-item{padding:22px;text-align:center;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:0}
+  .trust-item strong{display:block;font-family:'Manrope',sans-serif;font-size:1.15rem;color:var(--navy)}
+  .trust-item span{font-size:.86rem;color:var(--muted)}
+  @media(max-width:640px){.trust-card{grid-template-columns:1fr}.trust-item{border-left:0;border-top:1px solid var(--line)}.trust-item:first-child{border-top:0}}
+
+  /* Listings */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(15,32,64,.06);transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .card:hover .card-media img{transform:scale(1.05)}
+  .badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#1a1405;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+  .badge-rent{background:var(--navy);color:#fff}
+  .sample-tag{position:absolute;top:12px;right:12px;background:rgba(15,32,64,.85);color:#fff;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px}
+  .card-body{padding:20px 20px 22px}
+  .card-price{font-family:'Manrope',sans-serif;font-size:1.3rem;font-weight:800;color:var(--navy)}
+  .card-price small{font-size:.78rem;font-weight:600;color:var(--muted)}
+  .card-title{font-size:1.05rem;font-weight:700;margin:6px 0 4px}
+  .card-loc{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+  .card-specs{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:14px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .card-specs b{color:var(--navy)}
+  .sample-note{margin-top:26px;background:var(--gold-soft);border:1px dashed var(--gold);border-radius:12px;padding:14px 18px;font-size:.88rem;color:#6b5510}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.services-grid{grid-template-columns:1fr}}
+  .service{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+  .service-icon{width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+  .service h3{font-size:1.08rem;margin-bottom:8px}
+  .service p{font-size:.92rem;color:var(--muted)}
+
+  /* Areas */
+  .area-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .area-chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;font-size:.92rem;color:var(--navy)}
+  .area-chip.hot{border-color:var(--gold);background:var(--gold-soft)}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+  .step-num{font-family:'Manrope',sans-serif;font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1}
+  .step h3{margin:12px 0 8px}
+  .step p{font-size:.93rem;color:var(--muted)}
+
+  /* Enquiry */
+  .enquiry-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+  @media(max-width:820px){.enquiry-grid{grid-template-columns:1fr}}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .form-card label{display:block;font-size:.86rem;font-weight:700;color:var(--navy);margin:14px 0 6px}
+  .form-card label:first-child{margin-top:0}
+  .form-card input,.form-card select,.form-card textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.95rem;font-family:inherit;color:var(--ink)}
+  .form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .form-card .btn{width:100%;justify-content:center;margin-top:20px}
+  .form-msg{display:none;margin-top:14px;background:#eaf7ee;border:1px solid #bfe6c9;color:#1d6b34;border-radius:12px;padding:12px 16px;font-size:.9rem}
+  .form-msg.show{display:block}
+  .contact-list{list-style:none;margin-top:22px}
+  .contact-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+  .contact-list li:last-child{border-bottom:0}
+  .contact-list b{color:var(--navy)}
+  .contact-list a{color:var(--navy);font-weight:700}
+
+  /* CTA band */
+  .cta-band{background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center}
+  .cta-band h2{color:#fff;font-size:clamp(1.5rem,3vw,2rem)}
+  .cta-band p{color:rgba(255,255,255,.8);margin:10px auto 24px;max-width:520px}
+  .cta-band .btn-ghost-light{margin-left:10px}
+
+  /* Footer */
+  .site-footer{background:var(--navy-2);color:rgba(255,255,255,.75);padding:36px 0;font-size:.9rem}
+  .footer-brand{color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:6px}
+  .footer-demo{color:var(--gold);font-weight:600}
+  .footer-made{margin-top:10px}
+  .footer-made a{color:#fff;font-weight:700}
+  .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:60}
+  .wa-float svg{width:32px;height:32px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  .js-reveal .reveal{opacity:0}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="UniVersaL Estate">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="logo-text">UniVersaL <strong>Estate</strong><small>DHA 5 &middot; Karachi</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#listings">Properties</a>
+      <a href="#services">Services</a>
+      <a href="#areas">Areas</a>
+      <a href="#enquiry">Contact</a>
+    </nav>
+    <a class="btn btn-gold btn-small" href="https://wa.me/923218230008" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1800&auto=format&fit=crop" alt="Modern luxury house at dusk" fetchpriority="high">
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <p class="hero-badge">📍 DHA Phase 5, Karachi — Buy &middot; Sell &middot; Rent</p>
+      <h1>Find your home in <span>DHA Karachi.</span></h1>
+      <p class="hero-sub">UniVersaL Estate helps you buy, sell and rent houses, plots and apartments across DHA — with honest advice and one WhatsApp message away.</p>
+
+      <form class="search-card" id="searchForm">
+        <div class="search-tabs" role="tablist" aria-label="Buy or rent">
+          <button type="button" class="tab active" data-mode="Buy">Buy</button>
+          <button type="button" class="tab" data-mode="Rent">Rent</button>
+          <button type="button" class="tab" data-mode="Sell">Sell</button>
+        </div>
+        <div class="search-row">
+          <select id="searchArea" aria-label="Area">
+            <option>DHA Phase 5</option>
+            <option>DHA Phase 6</option>
+            <option>DHA Phase 7</option>
+            <option>DHA Phase 8</option>
+            <option>Clifton</option>
+            <option>Gulshan-e-Iqbal</option>
+          </select>
+          <select id="searchType" aria-label="Property type">
+            <option>House</option>
+            <option>Plot</option>
+            <option>Apartment / Flat</option>
+            <option>Commercial</option>
+          </select>
+          <select id="searchBeds" aria-label="Bedrooms">
+            <option>Any beds</option>
+            <option>3 Bedrooms</option>
+            <option>4 Bedrooms</option>
+            <option>5+ Bedrooms</option>
+          </select>
+          <button class="btn btn-gold" type="submit">Search</button>
+        </div>
+        <p class="search-note" id="searchNote">Demo search — listings on this page are samples. For real availability, message us on WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust">
+    <div class="wrap">
+      <div class="trust-card reveal">
+        <div class="trust-item"><strong>DHA Specialists</strong><span>Focused on DHA Karachi</span></div>
+        <div class="trust-item"><strong>Buy &middot; Sell &middot; Rent</strong><span>Houses, plots &amp; apartments</span></div>
+        <div class="trust-item"><strong>Fast Reply</strong><span>Message us on WhatsApp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="section" id="listings">
+    <div class="wrap">
+      <p class="eyebrow reveal">Featured properties</p>
+      <h2 class="section-title reveal">Homes people are asking about</h2>
+      <p class="section-sub reveal">A taste of the kind of properties we deal in across DHA Karachi. Tap WhatsApp on any listing to ask about it.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Modern white house with a driveway" loading="lazy">
+            <span class="badge">For Sale</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 6.5 Crore <small>*sample price</small></p>
+            <h3 class="card-title">1 Kanal Modern House</h3>
+            <p class="card-loc">DHA Phase 5, Karachi</p>
+            <div class="card-specs"><span><b>5</b> Bed</span><span><b>6</b> Bath</span><span><b>1</b> Kanal</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" alt="Bright modern living room interior" loading="lazy">
+            <span class="badge">For Sale</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 4.2 Crore <small>*sample price</small></p>
+            <h3 class="card-title">10 Marla Brand-New House</h3>
+            <p class="card-loc">DHA Phase 6, Karachi</p>
+            <div class="card-specs"><span><b>4</b> Bed</span><span><b>4</b> Bath</span><span><b>10</b> Marla</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=900&auto=format&fit=crop" alt="Luxury house with a pool at dusk" loading="lazy">
+            <span class="badge badge-rent">For Rent</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 2.8 Lac / month <small>*sample rent</small></p>
+            <h3 class="card-title">1 Kanal Upper Portion</h3>
+            <p class="card-loc">DHA Phase 5, Karachi</p>
+            <div class="card-specs"><span><b>3</b> Bed</span><span><b>3</b> Bath</span><span><b>1</b> Kanal</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=900&auto=format&fit=crop" alt="Contemporary house exterior with garden" loading="lazy">
+            <span class="badge">For Sale</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 3.1 Crore <small>*sample price</small></p>
+            <h3 class="card-title">500 Sq. Yd. Corner Plot</h3>
+            <p class="card-loc">DHA Phase 8, Karachi</p>
+            <div class="card-specs"><span><b>500</b> Sq. Yd.</span><span><b>Corner</b></span><span><b>West Open</b></span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=900&auto=format&fit=crop" alt="Family house with a front lawn" loading="lazy">
+            <span class="badge badge-rent">For Rent</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 1.6 Lac / month <small>*sample rent</small></p>
+            <h3 class="card-title">3-Bed Apartment</h3>
+            <p class="card-loc">Clifton Block 4, Karachi</p>
+            <div class="card-specs"><span><b>3</b> Bed</span><span><b>2</b> Bath</span><span><b>1,850</b> Sq. Ft.</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=900&auto=format&fit=crop" alt="Elegant furnished apartment interior" loading="lazy">
+            <span class="badge">For Sale</span><span class="sample-tag">SAMPLE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-price">PKR 2.4 Crore <small>*sample price</small></p>
+            <h3 class="card-title">2-Bed Luxury Apartment</h3>
+            <p class="card-loc">DHA Phase 7, Karachi</p>
+            <div class="card-specs"><span><b>2</b> Bed</span><span><b>2</b> Bath</span><span><b>1,400</b> Sq. Ft.</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="sample-note reveal"><strong>Please note:</strong> every listing on this demo page is a sample with illustrative details — not a real property. Real availability and today's prices are shared on WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section-alt" id="services">
+    <div class="wrap">
+      <p class="eyebrow reveal">What we do</p>
+      <h2 class="section-title reveal">One office for every property need</h2>
+      <p class="section-sub reveal">From your first search to the final signature — tell us what you need and we handle the legwork.</p>
+      <div class="services-grid">
+        <div class="service reveal">
+          <div class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Buying</h3>
+          <p>Shortlisted houses, plots and apartments matched to your budget — with honest guidance at every step.</p>
+        </div>
+        <div class="service reveal">
+          <div class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Selling</h3>
+          <p>We present your property to serious buyers and negotiate on your behalf — so you get a fair deal.</p>
+        </div>
+        <div class="service reveal">
+          <div class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Renting</h3>
+          <p>Verified rental options for families and businesses — houses, portions, flats and offices.</p>
+        </div>
+        <div class="service reveal">
+          <div class="service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><path d="m16.5 16.5 5 5" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>DHA Expertise</h3>
+          <p>Deep local knowledge of DHA Phases 5–8, Clifton and nearby areas — streets, blocks and market rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section" id="areas">
+    <div class="wrap">
+      <p class="eyebrow reveal">Areas we cover</p>
+      <h2 class="section-title reveal">Where we work</h2>
+      <p class="section-sub reveal">Our home ground is DHA Karachi — and we also help clients in the areas around it.</p>
+      <div class="area-chips reveal">
+        <span class="area-chip hot">DHA Phase 5</span>
+        <span class="area-chip hot">DHA Phase 6</span>
+        <span class="area-chip">DHA Phase 7</span>
+        <span class="area-chip">DHA Phase 8</span>
+        <span class="area-chip">Clifton</span>
+        <span class="area-chip">Gulshan-e-Iqbal</span>
+        <span class="area-chip">Defence View</span>
+        <span class="area-chip">PECHS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow reveal">Simple process</p>
+      <h2 class="section-title reveal">How it works</h2>
+      <div class="steps">
+        <div class="step reveal"><span class="step-num">01</span><h3>Tell us what you need</h3><p>Message us on WhatsApp with your budget, area and requirement — buy, sell or rent.</p></div>
+        <div class="step reveal"><span class="step-num">02</span><h3>We shortlist for you</h3><p>We send you matching options with photos and details — no endless scrolling.</p></div>
+        <div class="step reveal"><span class="step-num">03</span><h3>Visit &amp; decide</h3><p>We arrange visits at your time and help you close the deal with confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY / CONTACT -->
+  <section class="section" id="enquiry">
+    <div class="wrap enquiry-grid">
+      <div class="reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Ask about a property</h2>
+        <p class="section-sub">Fill in the form or message us directly — we reply on WhatsApp.</p>
+        <ul class="contact-list">
+          <li><span aria-hidden="true">📞</span><span><b>Call / WhatsApp:</b> <a href="tel:+923218230008">+92 321 8230008</a></span></li>
+          <li><span aria-hidden="true">📍</span><span><b>Office:</b> DHA Phase 5, Karachi, Pakistan</span></li>
+          <li><span aria-hidden="true">🕘</span><span><b>Hours:</b> Call or WhatsApp to confirm — hours can change on weekends and public holidays.</span></li>
+        </ul>
+      </div>
+      <form class="form-card reveal" id="enquiryForm">
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" placeholder="e.g. Ahmed Raza" required>
+        <label for="fPhone">Phone / WhatsApp number</label>
+        <input id="fPhone" type="tel" placeholder="03xx xxxxxxx" required>
+        <label for="fNeed">I want to…</label>
+        <select id="fNeed">
+          <option>Buy a house</option>
+          <option>Buy a plot</option>
+          <option>Buy an apartment</option>
+          <option>Rent a house / portion</option>
+          <option>Sell my property</option>
+        </select>
+        <label for="fMsg">Your requirement</label>
+        <textarea id="fMsg" rows="3" placeholder="e.g. 1 Kanal house in DHA Phase 5, budget around 6 Crore"></textarea>
+        <button class="btn btn-gold" type="submit">Send Enquiry</button>
+        <p class="form-msg" id="formMsg">Thank you! This is a demo form — it is not connected. Please message us on WhatsApp at +92 321 8230008 and we will reply.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Looking for a home in DHA?</h2>
+        <p>One message is enough to start. Tell us your budget and area — we will send you matching options.</p>
+        <a class="btn btn-whatsapp" href="https://wa.me/923218230008" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-ghost-light" href="tel:+923218230008">Call 0321 8230008</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">UniVersaL Estate — DHA Phase 5, Karachi</p>
+    <p class="footer-demo">Concept demo made by Sania Sarwar — sample data only, not a live client website.</p>
+    <p class="footer-made">Made by Sania Sarwar — <a href="https://saniasarwar.vercel.app" target="_blank" rel="noopener">saniasarwar.vercel.app</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923218230008" target="_blank" rel="noopener" aria-label="Chat with UniVersaL Estate on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" fill="#ffffff"/></svg>
+</a>
+
+<script>
+  (function () {
+    // Reveal on scroll
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+    // Buy / Rent / Sell tabs
+    var tabs = document.querySelectorAll('.tab');
+    var note = document.getElementById('searchNote');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+      });
+    });
+    // Demo search: never pretends to search — points to WhatsApp
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mode = document.querySelector('.tab.active').dataset.mode;
+      var area = document.getElementById('searchArea').value;
+      var type = document.getElementById('searchType').value;
+      note.textContent = 'Demo search: ' + mode + ' · ' + type + ' in ' + area + ' — listings here are samples. Message us on WhatsApp for real availability.';
+    });
+    // Demo enquiry form: honest, not connected
+    document.getElementById('enquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formMsg').classList.add('show');
+    });
+  })();
+</script>
+
+</body>
+</html>
