@@ -235,6 +235,29 @@ const caseStudies = {
         text: 'Python automation, WhatsApp messaging flows, AI chat assistant, follow-up sequences, and plain-language daily reporting — set up and written by me, no app for your team to learn.'
       }
     ]
+  },
+  ayzal: {
+    badge: 'AI Chatbot & Booking Assistant · Concept Demo 08',
+    title: 'Ayzal Salon Chatbot — Roman Urdu + English Salon Assistant',
+    liveUrl: 'https://saniasarwar.vercel.app/ayzal-salon-chatbot/',
+    sections: [
+      {
+        label: 'The Challenge (Concept Brief)',
+        text: 'Concept brief: salon staff answer the same questions all day — prices, timings, location — and appointment details get missed when the salon is busy or closed. Customers in Pakistan also ask in Roman Urdu, which most chatbots do not handle.'
+      },
+      {
+        label: 'Solution',
+        text: 'A working chatbot demo that replies in the customer\'s own language (Roman Urdu or English), answers services, sample prices, opening hours and location questions instantly from the salon\'s own information, and collects appointment requests step by step — service, date, time, name and phone — asking one question at a time.'
+      },
+      {
+        label: 'What This Demo Shows',
+        text: 'Two live versions to try: a full-page demo and a website-widget version with a chat bubble in the corner. Sample salon data only; requests stay pending until staff confirm them — the demo never claims a fake booking or a sent alert.'
+      },
+      {
+        label: 'Architecture & Stack',
+        text: 'Self-contained HTML, CSS and JavaScript with a grounded answer engine over the salon\'s service data, Asia/Karachi opening-hours logic, phone validation, and saved requests on the device — ready to connect to a calendar, WhatsApp alerts and an AI model for a real client.'
+      }
+    ]
   }
 };
 
