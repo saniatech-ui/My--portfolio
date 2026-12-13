@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayzal Salon (Demo) — Chat</title>
+<meta name="description" content="Demo chatbot for Ayzal Salon (Demo), Gulberg III, Lahore (sample location). Services, sample prices, opening hours and appointment requests.">
+<style>
+  :root{
+    --ivory:#F7F4EF; --berry:#744A59; --berry-dark:#5E3B48; --sage:#DFE4D9;
+    --sage-deep:#5F6F5A; --charcoal:#2B2622; --muted:#6E6259; --line:#E3DCD2;
+    --card:#FFFFFF; --user-bubble:#744A59; --bot-bubble:#FFFFFF;
+    --warn-bg:#FBF3E4; --warn-line:#E7CF9E; --warn-text:#6B5312;
+    --radius:18px; --shadow:0 10px 34px rgba(60,44,40,.08);
+    --serif:Georgia,"Playfair Display","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ivory);color:var(--charcoal);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:3px solid var(--berry);outline-offset:2px;border-radius:6px}
+  button{font-family:inherit;cursor:pointer}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--berry);color:#fff;padding:.6rem 1rem;z-index:50}
+  .skip:focus{left:0}
+
+  .layout{max-width:1180px;margin:0 auto;padding:28px 20px 36px;display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start}
+
+  /* ---------- Salon panel ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);font-weight:700;margin:0 0 8px}
+  h1{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.15;margin:0 0 6px}
+  .badge{display:inline-block;background:var(--sage);color:#3E4A3A;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+  .tagline{color:var(--muted);margin:0 0 18px}
+  .open-pill{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ivory)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#9AA48F;flex:none}
+  .dot.on{background:#4E7A45}
+  .dot.off{background:#B0533C}
+  .info-block{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:18px}
+  .info-block h2{font-family:var(--serif);font-weight:500;font-size:1.12rem;margin:0 0 8px}
+  .info-block p{margin:0 0 8px;color:var(--charcoal)}
+  .sample-note{font-size:.85rem;color:var(--muted)}
+  .services{list-style:none;margin:0;padding:0}
+  .services li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .services li:last-child{border-bottom:none}
+  .services .svc-name{font-weight:600}
+  .services .svc-meta{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
+  .services .svc-price{font-weight:700;color:var(--berry);white-space:nowrap}
+  .integration{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.9rem;color:var(--warn-text)}
+  .integration strong{display:block;margin-bottom:4px}
+  .requests{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .requests h2{font-family:var(--serif);font-weight:500;font-size:1.12rem;margin:0 0 4px}
+  .requests .empty{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+  .req-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.92rem;background:var(--ivory)}
+  .req-card .req-status{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn-text)}
+  .req-card dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+  .req-card dt{color:var(--muted)} .req-card dd{margin:0;font-weight:600}
+  .link-btn{background:none;border:none;color:var(--berry);font-weight:600;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+  .link-btn:hover{color:var(--berry-dark)}
+
+  /* ---------- Chat panel ---------- */
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;height:min(820px,calc(100dvh - 64px));min-height:520px;overflow:hidden}
+  .chat-head{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FDFBF7,#F7F4EF)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.25rem;flex:none}
+  .chat-head .who{flex:1;min-width:0}
+  .chat-head .who strong{font-family:var(--serif);font-weight:600;font-size:1.15rem;display:block;line-height:1.2}
+  .chat-head .who span{font-size:.85rem;color:var(--muted)}
+  .ghost-btn{background:#fff;border:1px solid var(--line);color:var(--berry);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:999px}
+  .ghost-btn:hover{border-color:var(--berry);background:#FBF6F7}
+  .demo-strip{background:var(--sage);color:#3E4A3A;font-size:.83rem;font-weight:600;text-align:center;padding:7px 14px}
+  .messages{flex:1;overflow-y:auto;padding:22px 20px 10px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+  .msg{max-width:78%;display:flex;flex-direction:column;gap:3px}
+  .msg .bubble{padding:12px 16px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+  .msg.bot{align-self:flex-start}
+  .msg.bot .bubble{background:var(--bot-bubble);border:1px solid var(--line);border-bottom-left-radius:6px}
+  .msg.user{align-self:flex-end;align-items:flex-end}
+  .msg.user .bubble{background:var(--user-bubble);color:#fff;border-bottom-right-radius:6px}
+  .msg time{font-size:.72rem;color:var(--muted);padding:0 4px}
+  .msg .bubble ul{margin:6px 0;padding-left:18px}
+  .summary-card{border:1.5px solid var(--warn-line);background:var(--warn-bg);border-radius:14px;padding:16px 18px;max-width:100%}
+  .summary-card h3{font-family:var(--serif);font-weight:600;margin:0 0 2px;font-size:1.05rem;color:var(--charcoal)}
+  .summary-card .pending-tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn-text)}
+  .summary-card dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.95rem}
+  .summary-card dt{color:var(--muted)} .summary-card dd{margin:0;font-weight:600}
+  .summary-card p{font-size:.9rem;margin:8px 0}
+  .copy-btn{background:var(--berry);color:#fff;border:none;font-weight:600;padding:10px 18px;border-radius:999px;font-size:.92rem}
+  .copy-btn:hover{background:var(--berry-dark)}
+  .copy-feedback{font-size:.85rem;color:var(--sage-deep);font-weight:600;margin-left:10px}
+  .typing{display:none;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:14px 18px;gap:5px}
+  .typing.show{display:flex}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--berry);opacity:.35;animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.typing span{animation:none}.messages{scroll-behavior:auto}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px 4px}
+  .chip{background:#fff;border:1.5px solid var(--berry);color:var(--berry);font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:999px}
+  .chip:hover{background:var(--berry);color:#fff}
+  .composer{display:flex;gap:10px;padding:14px 20px 18px;border-top:1px solid var(--line);margin-top:8px}
+  .composer input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:13px 20px;font-size:1rem;font-family:inherit;background:var(--ivory);color:var(--charcoal);min-width:0}
+  .composer input::placeholder{color:var(--muted)}
+  .composer input:focus{outline:none;border-color:var(--berry);background:#fff;box-shadow:0 0 0 3px rgba(116,74,89,.18)}
+  .send-btn{background:var(--berry);color:#fff;border:none;font-weight:700;padding:0 26px;border-radius:999px;font-size:1rem}
+  .send-btn:hover{background:var(--berry-dark)}
+  .send-btn:disabled{opacity:.55;cursor:not-allowed}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.85rem;text-align:center}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;padding:14px 12px 24px;gap:16px}
+    .chat{order:-1;height:calc(100dvh - 28px);min-height:480px}
+    .msg{max-width:88%}
+    h1{font-size:1.7rem}
+  }
+  @media (max-width:560px){
+    .chat-head{padding:12px 14px;gap:10px}
+    .avatar{width:38px;height:38px;font-size:1.05rem}
+    .chat-head .who strong{font-size:1rem;white-space:nowrap}
+    .chat-head .who span{font-size:.78rem;white-space:nowrap}
+    .chat-head .who .sub2{display:none}
+    .ghost-btn{padding:7px 11px;font-size:.8rem;white-space:nowrap}
+    .messages{padding:16px 14px 8px}
+    .chips{padding:8px 14px 2px}
+    .composer{padding:12px 14px 14px}
+    .send-btn{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#chat-input">Skip to chat</a>
+<main class="layout">
+
+  <!-- Salon information -->
+  <aside class="panel" aria-label="Salon information">
+    <p class="eyebrow">Gulberg · Lahore</p>
+    <h1>Ayzal Salon<span class="badge">Demo</span></h1>
+    <p class="tagline">Calm, considered hair &amp; beauty care — ask our assistant anything, any time.</p>
+    <span class="open-pill"><span class="dot" id="open-dot" aria-hidden="true"></span><span id="open-text">Checking hours…</span></span>
+
+    <section class="info-block" aria-label="Location and hours">
+      <h2>Visit us</h2>
+      <p><strong>Gulberg III, Lahore</strong><br>
+      <span class="sample-note">Sample location for this demo — replace with the real address before launch.</span></p>
+      <p><strong>Tuesday – Sunday</strong><br>11:00 AM – 8:00 PM<br>
+      <span class="sample-note">Closed on Mondays · Pakistan Standard Time (Asia/Karachi)</span></p>
+    </section>
+
+    <section class="info-block" aria-label="Services and sample prices">
+      <h2>Services &amp; sample prices</h2>
+      <ul class="services" id="services-list"></ul>
+      <p class="sample-note" style="margin-top:10px">Demo prices only — replace with the salon's real rates before launch.</p>
+    </section>
+
+    <div class="integration" role="note">
+      <strong>Demo mode — integrations not connected</strong>
+      Calendar and staff-alert integrations are not connected in this demo. The assistant can prepare an appointment <em>request</em>, but it cannot check real availability, confirm a booking, or send anything to salon staff.
+    </div>
+
+    <section class="requests" aria-label="Your appointment requests">
+      <h2>My requests</h2>
+      <p class="sample-note">Demo requests saved on this device only — not sent to the salon.</p>
+      <div id="requests-list"><p class="empty">No requests yet. Use “Request appointment” in the chat to prepare one.</p></div>
+    </section>
+  </aside>
+
+  <!-- Chat -->
+  <section class="chat" aria-label="Chat with Ayzal Salon assistant">
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div class="who">
+        <strong>Ayzal Salon (Demo)</strong>
+        <span>Virtual receptionist<span class="sub2"> · replies in Roman Urdu or English</span></span>
+      </div>
+      <button type="button" class="ghost-btn" id="new-chat-btn">New conversation</button>
+    </div>
+    <div class="demo-strip">Demo mode: calendar &amp; staff alerts are not connected — requests stay pending staff confirmation.</div>
+
+    <div class="messages" id="messages" role="log" aria-label="Conversation"></div>
+    <div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="sr-only" aria-live="polite" id="live-region"></p>
+
+    <div class="chips" id="chips" aria-label="Quick actions"></div>
+
+    <form class="composer" id="composer">
+      <label class="sr-only" for="chat-input">Type your message</label>
+      <input id="chat-input" type="text" autocomplete="off" maxlength="500"
+             placeholder="Apna sawal likhein… / Type your question…">
+      <button type="submit" class="send-btn" id="send-btn">Send</button>
+    </form>
+  </section>
+</main>
+<footer>Ayzal Salon (Demo) — sample location, prices and information for demonstration only. Replace with real salon details before launch.</footer>
+
+<script>
+"use strict";
+/* ================= Salon facts (single source of truth) ================= */
+var SALON = {
+  name: "Ayzal Salon (Demo)",
+  location: "Gulberg III, Lahore",
+  openHour: 11, closeHour: 20, closedWeekday: 1, /* Monday */
+  timezone: "Asia/Karachi"
+};
+var SERVICES = [
+  { id:"haircut",  name:"Haircut & styling", minutes:45, price:2500,
+    keys:["haircut","hair cut","baal kat","bal kat","cutting","styling","style kar"] },
+  { id:"blowdry",  name:"Blow-dry", minutes:30, price:1500,
+    keys:["blow dry","blow-dry","blowdry","blow"] },
+  { id:"hairspa",  name:"Hair spa", minutes:60, price:4000,
+    keys:["hair spa","spa"] },
+  { id:"facial",   name:"Basic facial", minutes:60, price:3500,
+    keys:["facial","face clean","cleanup","clean up"] },
+  { id:"manicure", name:"Manicure", minutes:45, price:2000,
+    keys:["manicure","nails","nakhun","nail"] },
+  { id:"makeup",   name:"Party makeup", minutes:90, price:8000,
+    keys:["party makeup","makeup","make up","make-up"] }
+];
+var GREETING = "Assalam-o-Alaikum! Ayzal Salon mein khush aamdeed. Aap services, prices, appointment ya salon ki location ke baare mein pooch sakte hain.";
+var UNLISTED = ["mehndi","mehendi","henna","wax","waxing","keratin","rebonding","bridal","dulhan",
+  "threading","pedicure","massage","bleach","hair color","hair colour","dye","bal rang","baal rang",
+  "highlights","balayage","perm","straightening","extensions","polish","scrub","polisher"];
+
+/* ================= Pure helpers (also unit-tested in Node) ================= */
+function norm(s){ return String(s||"").toLowerCase().replace(/\s+/g," ").trim(); }
+function hasAny(text, words){
+  var t = " " + norm(text) + " ";
+  for (var i=0;i<words.length;i++){ if (t.indexOf(words[i]) !== -1) return true; }
+  return false;
+}
+var URDU_WORDS = ["kia","kya","kitne","kitna","kitni","chahiye","chahye","kal","parson","aaj","timing",
+  "shukriya","meherbani","bata dein","batain","batayen","kahan","kab","khulta","khulti","band",
+  "appointment chahiye","karwana","karwani","baje","theek hai","acha","ji ","salam","assalam",
+  "rehne dein","nahi chahiye","mera naam","meri","mujhe","aap","hai","hain","kar dein","de dein"];
+var ENGLISH_WORDS = ["what","how much","when","where","price","cost","open","close","hours","book",
+  "appointment","please","thank","hello","hi ","hey","tomorrow","today","available","cancel",
+  "location","address","services","do you","can i","i want","i need"];
+function detectLang(text, prev){
+  var t = norm(text);
+  var ur = 0, en = 0, i;
+  for (i=0;i<URDU_WORDS.length;i++) if (t.indexOf(URDU_WORDS[i]) !== -1) ur++;
+  for (i=0;i<ENGLISH_WORDS.length;i++) if (t.indexOf(ENGLISH_WORDS[i]) !== -1) en++;
+  if (ur > en) return "ur";
+  if (en > ur) return "en";
+  return prev || "ur";
+}
+function matchService(text){
+  var t = norm(text), best = null, bestLen = 0;
+  SERVICES.forEach(function(s){
+    s.keys.forEach(function(k){
+      if (t.indexOf(k) !== -1 && k.length > bestLen){ best = s; bestLen = k.length; }
+    });
+    if (t.indexOf(norm(s.name)) !== -1 && s.name.length > bestLen){ best = s; bestLen = s.name.length; }
+  });
+  return best;
+}
+function isUnlisted(text){
+  var t = norm(text);
+  for (var i=0;i<UNLISTED.length;i++) if (t.indexOf(UNLISTED[i]) !== -1) return UNLISTED[i];
+  return null;
+}
+function karachiToday(now){
+  var parts = new Intl.DateTimeFormat("en-CA",{timeZone:SALON.timezone,year:"numeric",month:"2-digit",day:"2-digit"}).format(now||new Date());
+  var p = parts.split("-");
+  return { y:+p[0], m:+p[1], d:+p[2] };
+}
+function ymdToDate(ymd){ return new Date(Date.UTC(ymd.y, ymd.m-1, ymd.d)); }
+function addDays(ymd, n){
+  var dt = ymdToDate(ymd); dt.setUTCDate(dt.getUTCDate()+n);
+  return { y:dt.getUTCFullYear(), m:dt.getUTCMonth()+1, d:dt.getUTCDate() };
+}
+function weekdayOf(ymd){ return ymdToDate(ymd).getUTCDay(); } /* 0 Sun … 6 Sat */
+var WEEKDAYS = { sunday:0, monday:1, tuesday:2, wednesday:3, thursday:4, friday:5, saturday:6,
+  itwaar:0, itwar:0, peer:1, somwar:1, mangal:2, budh:3, jumerat:4, jumeraat:4, jumma:5, hafta:6 };
+function parseDateInput(text, now){
+  var t = norm(text), today = karachiToday(now), m;
+  if (hasAny(t,["aaj","today"])) return today;
+  if (hasAny(t,["parson","day after tomorrow"])) return addDays(today,2);
+  if (hasAny(t,["kal","tomorrow"])) return addDays(today,1);
+  m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return validYmd(+m[1],+m[2],+m[3]);
+  m = t.match(/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?/);
+  if (m){
+    var yr = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : today.y;
+    var cand = validYmd(yr,+m[2],+m[1]);
+    if (cand && !m[3] && ymdToDate(cand) < ymdToDate(today)) cand = validYmd(yr+1,+m[2],+m[1]);
+    return cand;
+  }
+  for (var name in WEEKDAYS){
+    if (new RegExp("\\b"+name+"\\b").test(t)){
+      var diff = (WEEKDAYS[name] - weekdayOf(today) + 7) % 7;
+      if (diff === 0) diff = 7; /* named weekday = upcoming one */
+      return addDays(today, diff);
+    }
+  }
+  return null;
+}
+function validYmd(y,m,d){
+  if (m<1||m>12||d<1||d>31) return null;
+  var dt = new Date(Date.UTC(y,m-1,d));
+  if (dt.getUTCFullYear()!==y || dt.getUTCMonth()!==m-1 || dt.getUTCDate()!==d) return null;
+  return { y:y, m:m, d:d };
+}
+function formatDate(ymd, lang){
+  var dt = ymdToDate(ymd);
+  return new Intl.DateTimeFormat(lang==="ur" ? "en-GB" : "en-GB",
+    { timeZone:"UTC", weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(dt);
+}
+function parseTimeInput(text){
+  var t = norm(text), m = t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje|bajay)?/);
+  if (!m) return null;
+  var h = +m[1], min = m[2] ? +m[2] : 0, ap = m[3] || "";
+  if (min > 59 || h > 24) return null;
+  if (ap === "pm" && h < 12) h += 12;
+  else if (ap === "am" && h === 12) h = 0;
+  else if (!ap || ap === "baje" || ap === "bajay"){
+    if (h >= 1 && h <= 7) h += 12;        /* 3 baje = 3 PM in salon hours */
+    else if (h === 8) h = 20;
+  }
+  if (h > 23) return null;
+  return { h:h, min:min };
+}
+function formatTime(tm){
+  var ap = tm.h >= 12 ? "PM" : "AM", h = tm.h % 12; if (h===0) h=12;
+  return h + ":" + String(tm.min).padStart(2,"0") + " " + ap;
+}
+function validPhone(text){
+  var digits = String(text||"").replace(/[\s\-()]/g,"");
+  return /^(\+92|0)3\d{9}$/.test(digits) ? digits : null;
+}
+function looksLikeCard(text){
+  var digits = String(text||"").replace(/[\s\-]/g,"");
+  return /\d{13,19}/.test(digits);
+}
+function pkr(n){ return "PKR " + n.toLocaleString("en-PK"); }
+
+/* ================= Reply texts ================= */
+function T(lang, ur, en){ return lang === "ur" ? ur : en; }
+function servicesText(lang){
+  var lines = SERVICES.map(function(s){
+    return "• " + s.name + " — " + s.minutes + " min — " + pkr(s.price);
+  }).join("\n");
+  return T(lang,
+    "Yeh hamari services hain (demo prices — asli rates launch se pehle update honge):\n" + lines + "\n\nAppointment request karna chahenge?",
+    "Here are our services (demo prices — real rates will be updated before launch):\n" + lines + "\n\nWould you like to request an appointment?");
+}
+function hoursText(lang){
+  return T(lang,
+    "Salon Tuesday se Sunday, subah 11:00 AM se raat 8:00 PM tak khula hota hai. Monday ko band hota hai. (Pakistan Standard Time)",
+    "We're open Tuesday to Sunday, 11:00 AM to 8:00 PM, and closed on Mondays. (Pakistan Standard Time)");
+}
+function locationText(lang){
+  return T(lang,
+    "Salon Gulberg III, Lahore mein hai. Yeh demo ki sample location hai — launch se pehle asli address yahan update hoga, is liye exact gali/makan ka number main nahi de sakti.",
+    "The salon is in Gulberg III, Lahore. This is a sample location for the demo — the real address will replace it before launch, so I can't give an exact street address yet.");
+}
+function serviceInfoText(s, lang){
+  return T(lang,
+    s.name + " " + s.minutes + " minute ki service hai aur demo price " + pkr(s.price) + " hai. (Asli rate launch se pehle confirm hoga.)\n\nIs ke liye appointment request kar dun?",
+    s.name + " takes " + s.minutes + " minutes and the demo price is " + pkr(s.price) + ". (The real rate will be confirmed before launch.)\n\nShall I prepare an appointment request for it?");
+}
+function staffOfferText(lang, reason){
+  return T(lang,
+    reason + " Is ke liye salon staff se confirm karna behtar hoga. Main is demo mein staff ko message nahi bhej sakti (staff-alert connected nahi hai), lekin aap apna sawal yahan likh dein — main appointment request ke saath note kar dungi, aur aap woh details copy kar ke staff ko khud bhej sakte hain.",
+    reason + " Salon staff will need to confirm this. In this demo I can't message staff directly (the staff-alert integration isn't connected), but you can note your question here and copy your request details to send to staff yourself.");
+}
+
+/* ================= App state ================= */
+var state = {
+  lang: "ur",
+  messages: [],       /* {role:'bot'|'user', text, time, summary?} */
+  requests: [],       /* saved appointment requests (device only) */
+  flow: null          /* {step, serviceId, date, time, name, phone} */
+};
+var LS_CHAT = "ayzal.chat.v1", LS_REQ = "ayzal.requests.v1", LS_FLOW = "ayzal.flow.v1";
+
+function save(){
+  try{
+    localStorage.setItem(LS_CHAT, JSON.stringify(state.messages.slice(-80)));
+    localStorage.setItem(LS_REQ, JSON.stringify(state.requests));
+    localStorage.setItem(LS_FLOW, JSON.stringify(state.flow));
+  }catch(e){ /* storage unavailable — chat still works in-memory */ }
+}
+function load(){
+  try{
+    state.messages = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+    state.requests = JSON.parse(localStorage.getItem(LS_REQ) || "[]");
+    state.flow = JSON.parse(localStorage.getItem(LS_FLOW) || "null");
+  }catch(e){ state.messages = []; state.requests = []; state.flow = null; }
+}
+
+/* ================= Conversation engine ================= */
+function flowPrompt(lang){
+  var f = state.flow; if (!f) return "";
+  if (f.step === "service") return T(lang,
+    "Appointment request ke liye pehle service choose karein — neeche se select karein ya naam likh dein.",
+    "To prepare your appointment request, first choose a service — tap one below or type its name.");
+  if (f.step === "date") return T(lang,
+    "Kis din ki appointment chahiye? Misal: kal, Friday, ya 2026-12-20. (Monday ko salon band hota hai.)",
+    "Which day would you prefer? For example: tomorrow, Friday, or 2026-12-20. (We're closed on Mondays.)");
+  if (f.step === "time") return T(lang,
+    "Kis time par? Salon 11:00 AM se 8:00 PM tak khula hai — misal: 3 baje ya 4:30 PM. Yeh sirf aap ki pasand hai, slot ki availability staff confirm karega.",
+    "What time suits you? We're open 11:00 AM–8:00 PM — for example 3 PM or 4:30 PM. This is your preference only; staff will confirm availability.");
+  if (f.step === "name") return T(lang, "Aap ka naam kya hai?", "May I have your name?");
+  if (f.step === "phone") return T(lang,
+    "Aur aap ka mobile number? (Misal: 03XX-XXXXXXX) Yeh sirf request details mein shamil hoga — is demo mein kahin bheja nahi jayega.",
+    "And your mobile number? (For example 03XX-XXXXXXX) It only goes into your request details — in this demo it isn't sent anywhere.");
+  return "";
+}
+function startFlow(lang, presetService){
+  state.flow = { step:"service", serviceId:null, date:null, time:null, name:null, phone:null };
+  if (presetService){ state.flow.serviceId = presetService.id; state.flow.step = "date"; }
+  save();
+  var intro = presetService
+    ? T(lang, "Theek hai, " + presetService.name + " ke liye appointment request tayyar karte hain. Yeh request staff ki confirmation ke baad hi pakki hogi.",
+              "Great, let's prepare an appointment request for " + presetService.name + ". It will only be final once salon staff confirm it.")
+    : T(lang, "Zaroor, appointment request tayyar karte hain. Yeh request staff ki confirmation ke baad hi pakki hogi — main yahan slot confirm nahi kar sakti.",
+              "Of course, let's prepare an appointment request. It will only be final once salon staff confirm it — I can't confirm a slot here.");
+  return intro + "\n\n" + flowPrompt(lang);
+}
+function cancelFlow(lang){
+  state.flow = null; save();
+  return T(lang, "Theek hai, appointment request rok di hai. Kuch aur poochna ho to bata dein.",
+                 "No problem, I've stopped the appointment request. Let me know if you'd like anything else.");
+}
+function finishFlow(lang){
+  var f = state.flow;
+  var svc = SERVICES.filter(function(s){ return s.id === f.serviceId; })[0];
+  var req = {
+    id: "REQ-" + Date.now().toString(36).toUpperCase(),
+    service: svc.name, minutes: svc.minutes, price: svc.price,
+    date: f.date, time: f.time, name: f.name, phone: f.phone,
+    status: "pending", createdAt: new Date().toISOString()
+  };
+  state.requests.unshift(req);
+  state.flow = null; save();
+  return { summary: req, text: T(lang,
+    "Shukriya, " + req.name + ". Aap ki appointment request tayyar hai — lekin note karein: yeh abhi bheji nahi gayi aur confirm bhi nahi hui. Calendar aur staff-alert is demo mein connected nahi hain, is liye salon staff ko khud contact kar ke yeh details bhejna hongi. Neeche se details copy kar sakte hain.",
+    "Thank you, " + req.name + ". Your appointment request is ready — please note it has not been sent and is not confirmed. The calendar and staff-alert integrations aren't connected in this demo, so you'll need to contact salon staff yourself with these details. You can copy them below.") };
+}
+function handleFlowStep(text, lang){
+  var f = state.flow, t = norm(text);
+  if (hasAny(t,["cancel","rehne dein","rehne do","stop","band kar dein","nahi chahiye","never mind","forget it"]))
+    return cancelFlow(lang);
+
+  /* Side questions mid-flow: answer, then resume */
+  var sideQ = hasAny(t,["price","kitne","kitna","charges","rate","timing","hours","khulta","khulti","band kab","location","address","kahan hai","where"]);
+  if (sideQ && f.step !== "name" && f.step !== "phone"){
+    var svcSide = matchService(t);
+    var ans = hasAny(t,["location","address","kahan hai","where"]) ? locationText(lang)
+      : hasAny(t,["timing","hours","khulta","khulti","band kab"]) ? hoursText(lang)
+      : svcSide ? serviceInfoText(svcSide, lang) : servicesText(lang);
+    return ans + "\n\n" + flowPrompt(lang);
+  }
+
+  if (f.step === "service"){
+    var svc = matchService(t);
+    if (!svc){
+      if (isUnlisted(t)) return staffOfferText(lang, T(lang,
+        "Yeh service hamari demo list mein shamil nahi hai, is liye main is ki price ya availability nahi bata sakti.",
+        "That service isn't in our demo list, so I can't quote a price or availability for it."))
+        + "\n\n" + flowPrompt(lang);
+      return T(lang, "Maaf karein, yeh service samajh nahi aayi. Neeche di gayi services mein se ek choose karein.",
+                     "Sorry, I didn't recognise that service. Please choose one of the services below.")
+             + "\n\n" + flowPrompt(lang);
+    }
+    f.serviceId = svc.id; f.step = "date"; save();
+    return T(lang, svc.name + " (" + svc.minutes + " min, demo price " + pkr(svc.price) + ") note kar liya.",
+                   "Noted: " + svc.name + " (" + svc.minutes + " min, demo price " + pkr(svc.price) + ").")
+           + "\n\n" + flowPrompt(lang);
+  }
+  if (f.step === "date"){
+    var d = parseDateInput(t);
+    if (!d) return T(lang, "Date samajh nahi aayi. Misal ke tor par 'kal', 'Friday' ya 2026-12-20 likh dein.",
+                           "I couldn't read that date. Try 'tomorrow', 'Friday', or 2026-12-20.");
+    if (ymdToDate(d) < ymdToDate(karachiToday()))
+      return T(lang, "Yeh date guzar chuki hai. Aaj ya aanay walay dinon mein se koi date bata dein.",
+                     "That date has already passed. Please choose today or a future date.");
+    if (weekdayOf(d) === SALON.closedWeekday)
+      return T(lang, formatDate(d,lang) + " ko Monday hai aur salon Monday ko band hota hai. Koi aur din choose karein?",
+                     formatDate(d,lang) + " is a Monday, and we're closed on Mondays. Could you pick another day?");
+    f.date = d; f.step = "time"; save();
+    return T(lang, formatDate(d,lang) + " note kar liya.", "Noted: " + formatDate(d,lang) + ".")
+           + "\n\n" + flowPrompt(lang);
+  }
+  if (f.step === "time"){
+    var tm = parseTimeInput(t);
+    if (!tm) return T(lang, "Time samajh nahi aaya. Misal: 3 baje, 4:30 PM ya 15:00 likh dein.",
+                            "I couldn't read that time. Try 3 PM, 4:30 PM, or 15:00.");
+    var svc2 = SERVICES.filter(function(s){ return s.id === f.serviceId; })[0];
+    var startMin = tm.h*60 + tm.min, endMin = startMin + svc2.minutes;
+    if (startMin < SALON.openHour*60)
+      return T(lang, "Salon 11:00 AM par khulta hai, is liye " + formatTime(tm) + " mumkin nahi. 11:00 AM ke baad ka time bata dein?",
+                     "We open at 11:00 AM, so " + formatTime(tm) + " isn't possible. Could you choose a time after 11:00 AM?");
+    if (endMin > SALON.closeHour*60)
+      return T(lang, svc2.name + " " + svc2.minutes + " minute leti hai aur salon 8:00 PM band ho jata hai, is liye " + formatTime(tm) + " par shuru karna mumkin nahi. Thora pehle ka time bata dein?",
+                     svc2.name + " takes " + svc2.minutes + " minutes and we close at 8:00 PM, so a " + formatTime(tm) + " start won't fit. Could you choose an earlier time?");
+    f.time = tm; f.step = "name"; save();
+    return T(lang, formatTime(tm) + " note kar liya. (Slot ki availability staff confirm karega.)",
+                   "Noted: " + formatTime(tm) + ". (Staff will confirm slot availability.)")
+           + "\n\n" + flowPrompt(lang);
+  }
+  if (f.step === "name"){
+    var name = String(text).trim().replace(/\s+/g," ");
+    if (name.length < 2 || /\d/.test(name))
+      return T(lang, "Naam theek se samajh nahi aaya — apna naam likh dein, misal: Ayesha Khan.",
+                     "I didn't quite catch that — please type your name, for example: Ayesha Khan.");
+    f.name = name; f.step = "phone"; save();
+    return T(lang, "Shukriya, " + name + ".", "Thank you, " + name + ".") + "\n\n" + flowPrompt(lang);
+  }
+  if (f.step === "phone"){
+    var ph = validPhone(text);
+    if (!ph) return T(lang, "Yeh mobile number theek nahi lag raha. Pakistani mobile number likh dein, misal: 0300-1234567.",
+                            "That doesn't look like a valid mobile number. Please enter a Pakistani mobile, for example 0300-1234567.");
+    f.phone = ph; save();
+    return finishFlow(lang);
+  }
+  state.flow = null; save();
+  return T(lang, "Kuch aur madad karun?", "How else can I help?");
+}
+
+function handleMessage(rawText){
+  var text = String(rawText||"").trim();
+  var lang = detectLang(text, state.lang);
+  state.lang = lang;
+  var t = norm(text);
+
+  if (looksLikeCard(text))
+    return T(lang, "Baraye meherbani payment card ki details yahan share na karein — appointment request ke liye in ki zaroorat nahi hai. Main ne woh number save nahi kiya.",
+                   "Please don't share payment-card details here — they're never needed for an appointment request. I haven't saved that number.");
+
+  if (state.flow) return handleFlowStep(text, lang);
+
+  var svc = matchService(t);
+  var wantsBooking = hasAny(t,["appointment","book","booking","reserve","request appointment","time lena","slot"]);
+  var yesLike = hasAny(t,["yes","ji haan","haan","han ji","theek hai","ok","okay","kar dein","kar do","sure"]);
+
+  if (wantsBooking) return startFlow(lang, svc);
+  if (yesLike && state.lastOfferedService){
+    var s = state.lastOfferedService; state.lastOfferedService = null;
+    return startFlow(lang, s);
+  }
+  if (hasAny(t,["assalam","salam","hello","hi","hey","aoa"]) && t.length < 30)
+    return T(lang, "Wa-Alaikum-Assalam! Aap services, prices, timings, location ya appointment ke baare mein pooch sakte hain.",
+                   "Hello and welcome! You can ask about services, prices, opening hours, location, or request an appointment.");
+  if (hasAny(t,["shukriya","thank","meherbani"]))
+    return T(lang, "Khush aamdeed! Kuch aur poochna ho to bata dein.", "You're very welcome! Let me know if there's anything else.");
+  if (hasAny(t,["allah hafiz","khuda hafiz","bye","goodbye"]))
+    return T(lang, "Allah Hafiz! Umeed hai jald mulaqat hogi.", "Goodbye, and we hope to see you soon!");
+  if (hasAny(t,["insaan","human","staff se","agent","real person","manager","complaint","shikayat","naraz","bura","ghalat","problem hai","masla hai"]))
+    return staffOfferText(lang, T(lang, "Samajh sakti hoon, aur maazrat chahti hoon ke aap ko takleef hui.",
+                                        "I understand, and I'm sorry for the trouble."));
+  if (hasAny(t,["allergy","allergic","skin problem","scalp","dandruff","eczema","psoriasis","rash","khujli","jalan","sensitive skin","medical","doctor","pregnant","hamla"]))
+    return T(lang, "Is baare mein main medical mashwara ya guarantee nahi de sakti. Behtar hai ke booking se pehle salon staff se apni skin/scalp ki condition bata kar confirm kar lein ke yeh service aap ke liye munasib hai ya nahi.",
+                   "I can't give medical advice or guarantee suitability. Please check with salon staff about your skin/scalp condition before booking, so they can confirm whether the service is right for you.");
+  if (hasAny(t,["cancel","cancellation","late","der se","dair se","reschedule","policy"]))
+    return staffOfferText(lang, T(lang, "Cancellation aur late-arrival ki policy is demo mein di hi nahi gayi, is liye main apni taraf se koi policy nahi bata sakti.",
+                                        "The cancellation and late-arrival policy wasn't provided for this demo, so I can't state one."));
+  var unlisted = isUnlisted(t);
+  if (unlisted && !svc)
+    return staffOfferText(lang, T(lang, "Yeh service hamari demo list mein shamil nahi hai, is liye main is ki price ya availability nahi bata sakti.",
+                                        "That service isn't in our demo list, so I can't quote a price or availability for it."));
+  if (hasAny(t,["location","address","kahan","where","pata","rasta","directions"]))
+    return locationText(lang);
+  if (hasAny(t,["timing","timings","hours","khulta","khulti","band","open","close","kab khul","monday","peer ko"]))
+    return hoursText(lang) + (hasAny(t,["aaj","today","abhi","now"]) ? "\n\n" + openNowText(lang) : "");
+  if (svc && hasAny(t,["price","kitne","kitna","charges","rate","cost","how much","duration","kitni der","time lagta","minutes"]))
+    { state.lastOfferedService = svc; return serviceInfoText(svc, lang); }
+  if (hasAny(t,["services","service","price","prices","rates","menu","list","kia kia","kya kya","offer"]))
+    return servicesText(lang);
+  if (svc){ state.lastOfferedService = svc; return serviceInfoText(svc, lang); }
+  return T(lang,
+    "Maaf karein, is sawal ka jawab mere paas mojood salon ki maloomat mein nahi hai, aur main andaza nahi lagana chahti. Aap services & prices, timings, location ya appointment ke baare mein pooch sakte hain — ya staff se confirm karne ke liye apna sawal note karwa sakte hain.",
+    "Sorry, that isn't covered in the salon information I have, and I don't want to guess. You can ask about services & prices, opening hours, location, or request an appointment — or note your question for staff to confirm.");
+}
+function openNowText(lang){
+  var now = new Date();
+  var parts = new Intl.DateTimeFormat("en-GB",{timeZone:SALON.timezone,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(now);
+  var wd = "", h = 0;
+  parts.forEach(function(p){ if(p.type==="weekday") wd=p.value; if(p.type==="hour") h=+p.value%24; });
+  var open = wd !== "Mon" && h >= SALON.openHour && h < SALON.closeHour;
+  if (wd === "Mon") return T(lang,"Aaj Monday hai — salon aaj band hai. Kal 11:00 AM par khulega.",
+                                   "Today is Monday — we're closed today and reopen tomorrow at 11:00 AM.");
+  return open ? T(lang,"Abhi salon khula hai (raat 8:00 PM tak).","We're open right now (until 8:00 PM).")
+              : T(lang,"Abhi salon band hai. Timings: Tuesday–Sunday, 11:00 AM–8:00 PM.",
+                       "We're closed right now. Hours: Tuesday–Sunday, 11:00 AM–8:00 PM.");
+}
+
+/* ================= Browser UI ================= */
+if (typeof document !== "undefined"){
+  var $ = function(id){ return document.getElementById(id); };
+  var messagesEl, chipsEl, inputEl, typingEl, liveEl;
+  var busy = false, queue = Promise.resolve();
+
+  function nowTime(){
+    return new Intl.DateTimeFormat("en-GB",{timeZone:SALON.timezone,hour:"numeric",minute:"2-digit",hour12:true}).format(new Date());
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function requestCopyText(r){
+    return "Appointment request — Ayzal Salon (Demo)\n" +
+      "Service: " + r.service + " (" + r.minutes + " min, demo price " + pkr(r.price) + ")\n" +
+      "Preferred date: " + formatDate(r.date,"en") + "\n" +
+      "Preferred time: " + formatTime(r.time) + " (Pakistan Standard Time)\n" +
+      "Name: " + r.name + "\nPhone: " + r.phone + "\n" +
+      "Status: Pending staff confirmation (not sent, not confirmed — demo)";
+  }
+  function summaryHtml(r){
+    return '<div class="summary-card">' +
+      '<span class="pending-tag">Appointment request — pending staff confirmation</span>' +
+      '<h3>' + esc(r.service) + '</h3>' +
+      '<dl>' +
+      '<dt>Date</dt><dd>' + esc(formatDate(r.date,"en")) + '</dd>' +
+      '<dt>Preferred time</dt><dd>' + esc(formatTime(r.time)) + ' (PKT)</dd>' +
+      '<dt>Duration</dt><dd>' + r.minutes + ' minutes</dd>' +
+      '<dt>Demo price</dt><dd>' + esc(pkr(r.price)) + '</dd>' +
+      '<dt>Name</dt><dd>' + esc(r.name) + '</dd>' +
+      '<dt>Phone</dt><dd>' + esc(r.phone) + '</dd>' +
+      '<dt>Reference</dt><dd>' + esc(r.id) + '</dd></dl>' +
+      '<p><strong>Not sent, not confirmed.</strong> Calendar and staff-alert integrations are not connected in this demo. Please contact salon staff yourself to submit this request.</p>' +
+      '<button type="button" class="copy-btn" data-copy="' + esc(r.id) + '">Copy request details</button>' +
+      '<span class="copy-feedback" aria-live="polite"></span></div>';
+  }
+  function renderMessage(m){
+    var wrap = document.createElement("div");
+    wrap.className = "msg " + m.role;
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = m.text;
+    wrap.appendChild(bubble);
+    if (m.summary){
+      var card = document.createElement("div");
+      card.innerHTML = summaryHtml(m.summary);
+      wrap.appendChild(card.firstChild);
+    }
+    var time = document.createElement("time");
+    time.textContent = m.time;
+    wrap.appendChild(time);
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function pushMessage(role, text, summary){
+    var m = { role:role, text:text, time:nowTime() };
+    if (summary) m.summary = summary;
+    state.messages.push(m);
+    renderMessage(m);
+    if (role === "bot") liveEl.textContent = text;
+    save();
+    return m;
+  }
+  var QUICK = [
+    { label:"Services & prices", send:"Services & prices" },
+    { label:"Opening hours", send:"Opening hours" },
+    { label:"Location", send:"Location" },
+    { label:"Request appointment", send:"Request appointment" }
+  ];
+  function renderChips(){
+    chipsEl.innerHTML = "";
+    var items = QUICK;
+    if (state.flow && state.flow.step === "service")
+      items = SERVICES.map(function(s){ return { label:s.name, send:s.name }; })
+        .concat([{ label:"Cancel request", send:"cancel" }]);
+    else if (state.flow && state.flow.step === "date")
+      items = [{label:"Kal / Tomorrow",send:"kal"},{label:"Parson",send:"parson"},
+               {label:"Friday",send:"Friday"},{label:"Saturday",send:"Saturday"},
+               {label:"Cancel request",send:"cancel"}];
+    else if (state.flow)
+      items = [{ label:"Cancel request", send:"cancel" }];
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = it.label;
+      b.addEventListener("click", function(){ submitUserText(it.send); });
+      chipsEl.appendChild(b);
+    });
+  }
+  function renderRequests(){
+    var box = $("requests-list");
+    if (!state.requests.length){
+      box.innerHTML = '<p class="empty">No requests yet. Use “Request appointment” in the chat to prepare one.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    state.requests.forEach(function(r){
+      var card = document.createElement("div");
+      card.className = "req-card";
+      card.innerHTML = '<span class="req-status">Pending staff confirmation · not sent</span>' +
+        '<dl><dt>Service</dt><dd>' + esc(r.service) + '</dd>' +
+        '<dt>When</dt><dd>' + esc(formatDate(r.date,"en")) + ', ' + esc(formatTime(r.time)) + '</dd>' +
+        '<dt>Name</dt><dd>' + esc(r.name) + '</dd>' +
+        '<dt>Ref</dt><dd>' + esc(r.id) + '</dd></dl>';
+      var copy = document.createElement("button");
+      copy.type = "button"; copy.className = "link-btn"; copy.textContent = "Copy details";
+      copy.setAttribute("data-copy", r.id);
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "link-btn"; del.textContent = "Delete";
+      del.addEventListener("click", function(){
+        state.requests = state.requests.filter(function(x){ return x.id !== r.id; });
+        save(); renderRequests();
+      });
+      var fb = document.createElement("span");
+      fb.className = "copy-feedback"; fb.setAttribute("aria-live","polite");
+      card.appendChild(copy); card.appendChild(del); card.appendChild(fb);
+      box.appendChild(card);
+    });
+  }
+  function copyRequest(id, feedbackEl){
+    var r = state.requests.filter(function(x){ return x.id === id; })[0];
+    if (!r) return;
+    var text = requestCopyText(r);
+    function done(ok){ if (feedbackEl) feedbackEl.textContent = ok ? "Copied ✓" : "Copy failed — select the text manually."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        done(document.execCommand("copy"));
+        document.body.removeChild(ta);
+      }catch(e){ done(false); }
+    }
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    var fb = btn.parentElement.querySelector(".copy-feedback");
+    copyRequest(btn.getAttribute("data-copy"), fb);
+  });
+
+  function submitUserText(raw){
+    var text = String(raw||"").trim();
+    if (!text) return;
+    var shown = looksLikeCard(text) ? "[card details hidden]" : text;
+    pushMessage("user", shown);
+    inputEl.value = "";
+    queue = queue.then(function(){
+      return new Promise(function(resolve){
+        typingEl.classList.add("show");
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        setTimeout(function(){
+          typingEl.classList.remove("show");
+          try{
+            var reply = handleMessage(text);
+            if (reply && typeof reply === "object") pushMessage("bot", reply.text, reply.summary);
+            else pushMessage("bot", reply);
+          }catch(err){
+            pushMessage("bot", "Maaf karein, kuch masla ho gaya. Dobara try karein ya 'Request appointment' choose karein. / Sorry, something went wrong — please try again.");
+          }
+          renderChips(); renderRequests();
+          resolve();
+        }, 650 + Math.random()*450);
+      });
+    });
+  }
+
+  function renderServices(){
+    $("services-list").innerHTML = SERVICES.map(function(s){
+      return "<li><span><span class='svc-name'>" + esc(s.name) + "</span>" +
+        "<span class='svc-meta'>" + s.minutes + " minutes</span></span>" +
+        "<span class='svc-price'>" + esc(pkr(s.price)) + "</span></li>";
+    }).join("");
+  }
+  function renderOpen(){
+    var now = new Date();
+    var parts = new Intl.DateTimeFormat("en-GB",{timeZone:SALON.timezone,weekday:"short",hour:"2-digit",hour12:false}).formatToParts(now);
+    var wd = "", h = 0;
+    parts.forEach(function(p){ if(p.type==="weekday") wd=p.value; if(p.type==="hour") h=+p.value%24; });
+    var open = wd !== "Mon" && h >= SALON.openHour && h < SALON.closeHour;
+    $("open-dot").className = "dot " + (open ? "on" : "off");
+    $("open-text").textContent = open
+      ? "Open now · closes 8:00 PM (PKT)"
+      : (wd === "Mon" ? "Closed today (Monday) · opens Tue 11:00 AM" : "Closed now · Tue–Sun 11:00 AM–8:00 PM (PKT)");
+  }
+  function init(){
+    messagesEl = $("messages"); chipsEl = $("chips"); inputEl = $("chat-input");
+    typingEl = $("typing"); liveEl = $("live-region");
+    load(); renderServices(); renderOpen(); renderRequests();
+    setInterval(renderOpen, 60000);
+    if (state.messages.length){
+      state.messages.forEach(renderMessage);
+      if (state.flow) pushMessage("bot", flowPrompt(state.lang));
+    } else {
+      pushMessage("bot", GREETING);
+    }
+    renderChips();
+    $("composer").addEventListener("submit", function(e){
+      e.preventDefault();
+      submitUserText(inputEl.value);
+      inputEl.focus();
+    });
+    $("new-chat-btn").addEventListener("click", function(){
+      state.messages = []; state.flow = null; state.lastOfferedService = null; state.lang = "ur";
+      messagesEl.innerHTML = ""; save();
+      pushMessage("bot", GREETING);
+      renderChips(); inputEl.focus();
+    });
+    inputEl.focus();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}
+
+/* Node export for logic tests (ignored in browser) */
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { SERVICES:SERVICES, detectLang:detectLang, matchService:matchService,
+    isUnlisted:isUnlisted, parseDateInput:parseDateInput, parseTimeInput:parseTimeInput,
+    validPhone:validPhone, looksLikeCard:looksLikeCard, weekdayOf:weekdayOf,
+    handleMessage:handleMessage, state:state, GREETING:GREETING };
+}
+</script>
+</body>
+</html>
