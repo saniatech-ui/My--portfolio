@@ -147,6 +147,10 @@ body {
 /* ==========================================================================
    Modal Backdrop & Custom Scrollbar
    ========================================================================== */
+#detailModal[hidden] {
+  display: none !important;
+}
+
 .modal-backdrop {
   background: rgba(5, 5, 7, 0.86);
   backdrop-filter: blur(12px);
