@@ -1,6 +1,6 @@
 /* ==========================================================================
    Sania Sarwar — Executive Portfolio Interactive Engine (script.js)
-   Handles: Spotlight Tracking, Reveal Animations, 6-Project Filter System,
+   Handles: Spotlight Tracking, Reveal Animations, 8-Project Filter System,
             Demo Dossier Modals, Copywriting Sample Modals, & Dispatch
    ========================================================================== */
 
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  // 4. Category Filter Logic for the 6 Concept Demo Projects
+  // 4. Category Filter Logic for the 8 Concept Demo Projects
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 5. Full Demo Dossier Data (6 Concept Demo Projects)
+// 5. Full Demo Dossier Data (8 Concept Demo Projects)
 const caseStudies = {
   pulsemetrics: {
     badge: 'Python & SaaS Analytics · Concept Demo 01',
@@ -363,6 +363,8 @@ function openCaseStudyModal(key) {
     <button type="button" onclick="closeDetailModal()" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-silver hover:text-cream transition-colors">Close</button>
   `;
 
+  modal.hidden = false;
+  modal.removeAttribute('aria-hidden');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   modal.style.display = 'flex';
@@ -382,6 +384,8 @@ function openWritingModal(key) {
     <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-mono text-cream hover:border-champagne transition-colors">Close Sample</button>
   `;
 
+  modal.hidden = false;
+  modal.removeAttribute('aria-hidden');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   modal.style.display = 'flex';
@@ -393,6 +397,8 @@ function closeDetailModal() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
   modal.style.display = 'none';
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 }
 
@@ -405,7 +411,7 @@ if (modal) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+  if (e.key === 'Escape' && modal && !modal.hidden) {
     closeDetailModal();
   }
 });
