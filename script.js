@@ -238,7 +238,7 @@ const caseStudies = {
   },
   ayzal: {
     badge: 'AI Chatbot & Booking Assistant · Concept Demo 08',
-    title: 'Ayzal Salon Chatbot — Roman Urdu + English Salon Assistant',
+    title: 'AI Salon Booking & FAQ Chatbot',
     liveUrl: 'https://saniasarwar.vercel.app/ayzal-salon-chatbot/',
     sections: [
       {
