@@ -1,0 +1,31 @@
+# Sania Sarwar — Web Developer, Python Automation Engineer & Conversion Copywriter
+
+> Portfolio of Sania Sarwar, a Web Developer, Python Automation Engineer, and Conversion Copywriter based in Punjab, Pakistan, working remotely worldwide. She builds websites, landing pages, AI chatbots, and Python data tools for small businesses, SaaS founders, and B2B firms, combining clean code with persuasive messaging that turns visitors into enquiries.
+
+## Honest note on the work shown
+
+The eight builds on the homepage are self-initiated concept demos, created to demonstrate exactly what a client receives. The businesses shown are demo subjects, not paying clients, and no results or testimonials are claimed for them.
+
+## Key pages
+
+- [Homepage](https://saniasarwar.vercel.app/): Services, eight live concept demo builds, writing samples, packages and pricing, and contact.
+- [Never-Miss System demo](https://saniasarwar.vercel.app/never-miss/): Concept demo of an AI enquiry assistant for clinics and salons that replies instantly to missed calls and messages and helps customers book.
+- [Get-Paid System demo](https://saniasarwar.vercel.app/get-paid/): Concept demo of polite automatic payment reminders for contractors and service businesses.
+- [AI Salon Booking Chatbot demo](https://saniasarwar.vercel.app/ayzal-salon-chatbot/): Concept demo chatbot that answers salon services, sample prices, hours and location questions in Roman Urdu or English and collects appointment requests.
+- [Chatbot widget demo](https://saniasarwar.vercel.app/ayzal-salon-chatbot/widget.html): The same concept demo chatbot as an embeddable website widget.
+
+## Services and starting prices
+
+- Landing Page: from $149, delivered in 5 days, conversion copywriting included.
+- Business Website: from $349, up to 5 pages, copywriting included, WhatsApp booking/contact built in.
+- Copywriting Rewrite: from $99, delivered in 3 days.
+- Never-Miss System: from $249 setup (regular $397) plus $79/month care.
+- Get-Paid System: from $179 setup (regular $297) plus $59/month care.
+- Website AI Chatbot Widget: from $149 setup (regular $299) plus $49/month care (regular $79/month).
+- Local PKR rates are available for clients based in Pakistan.
+
+## Contact
+
+- Email: saniadigitalhubs@gmail.com
+- LinkedIn: https://www.linkedin.com/in/saniasarwar-dev
+- GitHub: https://github.com/saniatech-ui
