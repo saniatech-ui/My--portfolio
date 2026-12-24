@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/fullstack/:path*", "destination": "/api/fullstack?__path=:path*" }
+    { "source": "/api/fullstack/:path*", "destination": "/api/fullstack?__path=:path*" },
+    { "source": "/api/apps/:path*", "destination": "/api/apps?__path=:path*" }
   ]
 }
