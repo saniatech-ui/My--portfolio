@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayzal Salon Chatbot — Chat, Book, Done | Sania Sarwar Concept Demo</title><meta name="description" content="The assistant answers prices, timings and location from the server, and bookings save instantly to the salon dashboard.">
+<link rel="stylesheet" href="../style.css"><style>:root{--bg:#fdf0f5;--card:#ffffff;--ink:#33101f;--acc:#db2777;--line:#f6cfdf}</style></head>
+<body><div class="wrap">
+<div class="top"><span class="badge">Full-Stack Concept Demo</span><span><a href="../../">← Portfolio</a> · <a href="../">All full-stack demos</a></span></div>
+<section class="hero"><div class="cat">AI Chat + Booking</div><h1>Ask the chatbot. Book in the same page.</h1><p>The assistant answers prices, timings and location from the server, and bookings save instantly to the salon dashboard.</p>
+<p class="note">Self-made concept demo by Sania Sarwar — not paid client work. Demo data resets from time to time.</p></section>
+<div id="stats" class="stats"></div>
+<h2>Choose an option</h2><div id="items" class="grid"></div>
+<div class="cols">
+<section class="card" id="book"><h2>Book via chatbot page</h2><p id="chosen" class="note">No option selected yet — choose one above.</p>
+<label>Your name</label><input id="name" placeholder="Full name">
+<label>Phone / WhatsApp</label><input id="phone" placeholder="+92 3xx xxxxxxx">
+<div id="slotFields" style="display:none"><label>Date</label><input id="date" type="date"><label>Time slot</label><select id="time"></select></div>
+<label>Guests (optional)</label><input id="amount" type="number" min="0" placeholder="Optional">
+<label>Detail</label><textarea id="detail" rows="3" placeholder="Anything we should know?"></textarea>
+<button id="submitBtn">Book via chatbot page</button><div id="result" style="display:none"></div></section>
+<section class="card" id="chatCard" style="display:none"><h2>Chat with Ayzal Assistant</h2><div id="chatbox" class="chatbox"></div>
+<div class="row" style="margin-top:12px"><input id="chatInput" placeholder="Ask: prices? timings? booking?"><button id="sendChat">Send</button></div>
+<p class="note">Replies come from the server API, using live salon prices.</p></section>
+<section class="card"><h2>Admin dashboard</h2><p class="note">Register or log in to view, search, confirm and delete saved records. Customer details are never public.</p>
+<div id="authArea"></div><div class="row" style="margin-top:14px"><input id="search" placeholder="Search records">
+<select id="statusFilter" style="width:auto"><option value="">All statuses</option><option>new</option><option>confirmed</option><option>done</option><option>cancelled</option></select></div>
+<div id="records"><p class="note">Log in to view records.</p></div></section>
+</div>
+<footer>Built by Sania Sarwar · Web Developer · Concept demo with a real working backend (REST API, auth, database records, admin dashboard).</footer>
+</div><script>window.APP_CONFIG={"id": "ayzal", "currency": "Rs", "chat": true};</script><script src="../app.js"></script></body></html>
