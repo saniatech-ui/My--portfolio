@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sania Sarwar — Full-Stack Backend Proof</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><span class="badge">CONCEPT DEMO • FULL-STACK PROOF</span><h1>Backend that actually works.</h1>
+<p>Login, database, REST API, bookings and admin dashboard — one live booking system for Saadia's Studio & Salon — live full-stack concept demo.</p></div>
+<div class="card" id="authCard"><h2 id="authTitle">Admin login</h2><input id="name" placeholder="Your name (register only)"><input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
+<div class="row"><button onclick="auth('login')">Login</button><button class="ghost" onclick="auth('register')">Register</button><button class="ghost" onclick="logout()">Logout</button></div><p id="me"></p></div></header>
+<main><section class="stats" id="stats"></section>
+<section><h2>Salon booking backend</h2><div class="grid" id="projects"></div></section>
+<section class="split"><form class="card" onsubmit="createRecord(event)"><h2>New booking / lead</h2>
+<select id="projectId"></select><input id="title" required placeholder="Title — e.g. Haircut appointment"><input id="customer" required placeholder="Customer name"><input id="phone" placeholder="Phone / WhatsApp"><textarea id="detail" placeholder="Detail"></textarea><button>Save to database</button><p id="msg"></p></form>
+<div class="card"><h2>Saved records</h2><input id="q" placeholder="Search records..." oninput="loadRecords()"><div id="records"></div></div></section>
+<section class="card"><h2>What this proves</h2><ul><li>Node.js REST API: GET, POST, PATCH, DELETE</li><li>Register/login with hashed passwords and secure session cookie</li><li>Database records that stay saved after refresh</li><li>Validation, search, status updates and dashboard statistics</li></ul>
+<p class="note">Honest note: this is a self-made concept demo, not paid client work. Demo data resets from time to time.</p></section></main>
+<script src="app.js"></script></body></html>
