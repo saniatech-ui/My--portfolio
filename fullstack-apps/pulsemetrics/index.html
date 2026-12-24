@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseMetrics AI — Audit Jobs That Run Themselves | Sania Sarwar Concept Demo</title><meta name="description" content="Choose an audit, submit your details, and the server creates a tracked audit job with an estimated result. Admins manage every job from the dashboard.">
+<link rel="stylesheet" href="../style.css"><style>:root{--bg:#eef2ff;--card:#ffffff;--ink:#141a33;--acc:#4f46e5;--line:#dbe1ff}</style></head>
+<body><div class="wrap">
+<div class="top"><span class="badge">Full-Stack Concept Demo</span><span><a href="../../">← Portfolio</a> · <a href="../">All full-stack demos</a></span></div>
+<section class="hero"><div class="cat">AI Data & SEO Audits</div><h1>Messy data in. Clear audit report out.</h1><p>Choose an audit, submit your details, and the server creates a tracked audit job with an estimated result. Admins manage every job from the dashboard.</p>
+<p class="note">Self-made concept demo by Sania Sarwar — not paid client work. Demo data resets from time to time.</p></section>
+<div id="stats" class="stats"></div>
+<h2>Choose an option</h2><div id="items" class="grid"></div>
+<div class="cols">
+<section class="card" id="book"><h2>Start my audit job</h2><p id="chosen" class="note">No option selected yet — choose one above.</p>
+<label>Your name</label><input id="name" placeholder="Full name">
+<label>Phone / WhatsApp</label><input id="phone" placeholder="+92 3xx xxxxxxx">
+<div id="slotFields" style="display:none"><label>Date</label><input id="date" type="date"><label>Time slot</label><select id="time"></select></div>
+<label>Rows / pages to scan (e.g. 5000)</label><input id="amount" type="number" min="0" placeholder="Optional">
+<label>Detail</label><textarea id="detail" rows="3" placeholder="Anything we should know?"></textarea>
+<button id="submitBtn">Start my audit job</button><div id="result" style="display:none"></div></section>
+<section class="card" id="chatCard" style="display:none"><h2>Chat with Ayzal Assistant</h2><div id="chatbox" class="chatbox"></div>
+<div class="row" style="margin-top:12px"><input id="chatInput" placeholder="Ask: prices? timings? booking?"><button id="sendChat">Send</button></div>
+<p class="note">Replies come from the server API, using live salon prices.</p></section>
+<section class="card"><h2>Admin dashboard</h2><p class="note">Register or log in to view, search, confirm and delete saved records. Customer details are never public.</p>
+<div id="authArea"></div><div class="row" style="margin-top:14px"><input id="search" placeholder="Search records">
+<select id="statusFilter" style="width:auto"><option value="">All statuses</option><option>new</option><option>confirmed</option><option>done</option><option>cancelled</option></select></div>
+<div id="records"><p class="note">Log in to view records.</p></div></section>
+</div>
+<footer>Built by Sania Sarwar · Web Developer · Concept demo with a real working backend (REST API, auth, database records, admin dashboard).</footer>
+</div><script>window.APP_CONFIG={"id": "pulsemetrics", "currency": "$", "chat": false};</script><script src="../app.js"></script></body></html>
