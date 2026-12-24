@@ -1,14 +1,16 @@
-# Sania Sarwar — Web Developer, Python Automation Engineer & Conversion Copywriter
+# Sania Sarwar — Full-Stack Web Developer, Python Automation Engineer & Conversion Copywriter
 
-> Portfolio of Sania Sarwar, a Web Developer, Python Automation Engineer, and Conversion Copywriter based in Punjab, Pakistan, working remotely worldwide. She builds websites, landing pages, AI chatbots, and Python data tools for small businesses, SaaS founders, and B2B firms, combining clean code with persuasive messaging that turns visitors into enquiries.
+> Portfolio of Sania Sarwar, a Full-Stack Web Developer, Python Automation Engineer, and Conversion Copywriter based in Punjab, Pakistan, working remotely worldwide. She builds full-stack websites with booking systems, Node.js REST APIs, login, database records and admin dashboards, plus AI chatbots and Python data tools for small businesses, SaaS founders, and B2B firms, combining clean code with persuasive messaging that turns visitors into enquiries.
 
 ## Honest note on the work shown
 
-The eight builds on the homepage are self-initiated concept demos, created to demonstrate exactly what a client receives. The businesses shown are demo subjects, not paying clients, and no results or testimonials are claimed for them.
+The nine builds on the homepage are self-initiated concept demos, created to demonstrate exactly what a client receives. The businesses shown are demo subjects, not paying clients, and no results or testimonials are claimed for them.
 
 ## Key pages
 
-- [Homepage](https://saniasarwar.vercel.app/): Services, eight live concept demo builds, writing samples, packages and pricing, and contact.
+- [Homepage](https://saniasarwar.vercel.app/): Services, nine live concept demo builds, writing samples, packages and pricing, and contact.
+- [Full-Stack Apps hub](https://saniasarwar.vercel.app/fullstack-apps/): Live full-stack concept demos with working backends, admin login and dashboards.
+- [Salon Booking + Admin](https://saniasarwar.vercel.app/fullstack-salon/): Full-stack salon booking system with availability, double-booking protection and admin dashboard.
 - [Never-Miss System demo](https://saniasarwar.vercel.app/never-miss/): Concept demo of an AI enquiry assistant for clinics and salons that replies instantly to missed calls and messages and helps customers book.
 - [Get-Paid System demo](https://saniasarwar.vercel.app/get-paid/): Concept demo of polite automatic payment reminders for contractors and service businesses.
 - [AI Salon Booking Chatbot demo](https://saniasarwar.vercel.app/ayzal-salon-chatbot/): Concept demo chatbot that answers salon services, sample prices, hours and location questions in Roman Urdu or English and collects appointment requests.
