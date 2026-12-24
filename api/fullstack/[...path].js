@@ -10,11 +10,14 @@ function save(d) { try { fs.writeFileSync(DB, JSON.stringify(d)); } catch {} }
 let db = global.__fsdb || (global.__fsdb = load());
 const hash = (pw, salt = crypto.randomBytes(16).toString('hex')) => ({ salt, hash: crypto.scryptSync(pw, salt, 64).toString('hex') });
 const pub = u => u && ({ id: u.id, name: u.name, email: u.email });
-function userOf(req) { const t = (req.headers.cookie || '').match(/session=([^;]+)/)?.[1]; const id = t && db.sessions[t]; return db.users.find(u => u.id === id); }
+const SECRET = process.env.FULLSTACK_DEMO_SECRET || 'sania-fullstack-concept-demo';
+function makeToken(u) { const payload = Buffer.from(JSON.stringify({ name: u.name, email: u.email })).toString('base64url'); const sig = crypto.createHmac('sha256', SECRET).update(payload).digest('base64url'); return payload + '.' + sig; }
+function userOf(req) { const t = (req.headers.cookie || '').match(/session=([^;]+)/)?.[1]; if (!t || !t.includes('.')) return null; const [payload, sig] = t.split('.'); const good = crypto.createHmac('sha256', SECRET).update(payload).digest('base64url'); if (sig !== good) return null; try { return JSON.parse(Buffer.from(payload, 'base64url').toString()); } catch { return null; } }
 
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  const p = url.pathname.replace(/^\/api\/fullstack/, '') || '/';
+  const qp = url.searchParams.get('__path');
+  const p = qp ? '/' + qp.replace(/^\/+/, '') : (url.pathname.replace(/^\/api\/fullstack/, '') || '/');
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b || '{}'); } catch { b = {}; } }
   const send = (code, obj, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(obj)); };
@@ -26,18 +29,17 @@ module.exports = async (req, res) => {
     if (db.users.some(u => u.email === b.email.toLowerCase())) return send(409, { error: 'Ye email pehle se registered hai.' });
     const u = { id: crypto.randomUUID(), name: b.name, email: b.email.toLowerCase(), ...hash(b.password) };
     db.users.push(u);
-    const t = crypto.randomBytes(32).toString('hex'); db.sessions[t] = u.id; save(db);
-    return send(201, { user: pub(u) }, { 'Set-Cookie': `session=${t}; HttpOnly; Path=/; SameSite=Lax; Secure` });
+    save(db);
+    return send(201, { user: pub(u) }, { 'Set-Cookie': `session=${makeToken(u)}; HttpOnly; Path=/; SameSite=Lax; Secure` });
   }
   if (p === '/auth/login' && req.method === 'POST') {
     const u = db.users.find(x => x.email === (b.email || '').toLowerCase());
     if (!u || hash(b.password || '', u.salt).hash !== u.hash) return send(401, { error: 'Email ya password ghalat hai.' });
-    const t = crypto.randomBytes(32).toString('hex'); db.sessions[t] = u.id; save(db);
-    return send(200, { user: pub(u) }, { 'Set-Cookie': `session=${t}; HttpOnly; Path=/; SameSite=Lax; Secure` });
+    return send(200, { user: pub(u) }, { 'Set-Cookie': `session=${makeToken(u)}; HttpOnly; Path=/; SameSite=Lax; Secure` });
   }
   if (p === '/auth/me') return send(200, { user: pub(userOf(req)) || null });
   if (p === '/auth/logout' && req.method === 'POST') {
-    const t = (req.headers.cookie || '').match(/session=([^;]+)/)?.[1]; delete db.sessions[t]; save(db);
+    save(db);
     return send(200, { ok: true }, { 'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0; Secure' });
   }
   if (p === '/records' && req.method === 'GET') {
