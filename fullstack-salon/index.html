@@ -1,14 +1,164 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sania Sarwar — Full-Stack Backend Proof</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><span class="badge">CONCEPT DEMO • FULL-STACK PROOF</span><h1>Backend that actually works.</h1>
-<p>Login, database, REST API, bookings and admin dashboard — one live booking system for Saadia's Studio & Salon — live full-stack concept demo.</p></div>
-<div class="card" id="authCard"><h2 id="authTitle">Admin login</h2><input id="name" placeholder="Your name (register only)"><input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
-<div class="row"><button onclick="auth('login')">Login</button><button class="ghost" onclick="auth('register')">Register</button><button class="ghost" onclick="logout()">Logout</button></div><p id="me"></p></div></header>
-<main><section class="stats" id="stats"></section>
-<section><h2>Salon booking backend</h2><div class="grid" id="projects"></div></section>
-<section class="split"><form class="card" onsubmit="createRecord(event)"><h2>New booking / lead</h2>
-<select id="projectId"></select><input id="title" required placeholder="Title — e.g. Haircut appointment"><input id="customer" required placeholder="Customer name"><input id="phone" placeholder="Phone / WhatsApp"><textarea id="detail" placeholder="Detail"></textarea><button>Save to database</button><p id="msg"></p></form>
-<div class="card"><h2>Saved records</h2><input id="q" placeholder="Search records..." oninput="loadRecords()"><div id="records"></div></div></section>
-<section class="card"><h2>What this proves</h2><ul><li>Node.js REST API: GET, POST, PATCH, DELETE</li><li>Register/login with hashed passwords and secure session cookie</li><li>Database records that stay saved after refresh</li><li>Validation, search, status updates and dashboard statistics</li></ul>
-<p class="note">Honest note: this is a self-made concept demo, not paid client work. Demo data resets from time to time.</p></section></main>
-<script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saadia's Studio &amp; Salon — Book Online | Full-Stack Concept Demo by Sania Sarwar</title>
+<meta name="description" content="Premium salon booking with live availability, stylist choice and an admin dashboard. A full-stack concept demo built by Sania Sarwar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">Concept Demo — self-made full-stack build by <b>Sania Sarwar</b> · not a real salon · demo data resets from time to time</div>
+
+<header class="nav">
+  <a class="brand" href="#top">Saadia's <span>Studio &amp; Salon</span></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#book">Book</a>
+    <a href="#admin">Admin</a>
+    <a class="btn btn-small" href="#book">Book now</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">✦ Luxury hair · makeup · skin · nails</p>
+    <h1>Beauty, booked<br><em>in under a minute.</em></h1>
+    <p class="lede">Choose your service, your stylist and a time that suits you. Live availability means the slot you pick is really yours — no calls, no waiting for a reply.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#book">Book your appointment</a>
+      <a class="btn btn-ghost" href="#services">View services &amp; prices</a>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="hero-card-inner">
+      <p class="hc-eyebrow">Signature experience</p>
+      <p class="hc-title">Bridal &amp;<br>Party Glam</p>
+      <p class="hc-sub">HD makeup · hairstyling · dupatta setting</p>
+      <p class="hc-price">from Rs 8,000</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="services" class="section">
+    <div class="section-head">
+      <p class="eyebrow">✦ Menu</p>
+      <h2>Services &amp; prices</h2>
+      <p>Transparent pricing with duration, so you know the cost and the time before you arrive.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="services" id="serviceGrid"><p class="muted">Loading services…</p></div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="section-head">
+      <p class="eyebrow">✦ Online booking</p>
+      <h2>Reserve your chair</h2>
+      <p>Four quick steps. Your booking is saved instantly and you get a booking code.</p>
+    </div>
+
+    <div class="booking">
+      <form id="bookForm" novalidate>
+        <fieldset>
+          <legend><span>1</span> Choose a service</legend>
+          <div class="choice-grid" id="serviceChoices"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span> Choose your stylist</legend>
+          <div class="choice-grid" id="stylistChoices"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span> Pick a day &amp; time</legend>
+          <div class="day-row" id="dayRow"></div>
+          <div class="time-row" id="timeRow"><p class="muted">Pick a stylist and day to see free slots.</p></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>4</span> Your details</legend>
+          <div class="form-grid">
+            <label>Your name<input id="custName" autocomplete="name" placeholder="e.g. Fatima Khan" required></label>
+            <label>Phone / WhatsApp<input id="custPhone" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx" required></label>
+            <label class="wide">Anything we should know? <small>(optional)</small><textarea id="custDetail" rows="2" placeholder="Occasion, hair history, allergies…"></textarea></label>
+          </div>
+        </fieldset>
+        <p class="form-msg" id="bookMsg" role="status"></p>
+        <button class="btn btn-wide" type="submit" id="bookBtn">Confirm booking</button>
+      </form>
+
+      <aside class="summary" id="summary">
+        <h3>Your appointment</h3>
+        <dl>
+          <div><dt>Service</dt><dd id="sumService">—</dd></div>
+          <div><dt>Stylist</dt><dd id="sumStylist">—</dd></div>
+          <div><dt>When</dt><dd id="sumWhen">—</dd></div>
+          <div><dt>Duration</dt><dd id="sumDuration">—</dd></div>
+          <div class="total"><dt>Total</dt><dd id="sumPrice">—</dd></div>
+        </dl>
+        <p class="muted small">Pay at the salon. Free rescheduling up to 4 hours before your slot.</p>
+        <div class="success" id="successBox" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="admin" class="section">
+    <div class="section-head">
+      <p class="eyebrow">✦ Behind the counter</p>
+      <h2>Admin dashboard</h2>
+      <p>This is the backend proof: register an admin account, then confirm, complete or cancel real bookings from the database. Customer phone numbers are only visible after login.</p>
+    </div>
+
+    <div class="admin-grid">
+      <div class="card auth-card">
+        <h3 id="authTitle">Admin login</h3>
+        <p class="muted small" id="meLine">Not logged in.</p>
+        <label>Name <small>(register only)</small><input id="authName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="authEmail" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="authPass" type="password" autocomplete="current-password" placeholder="6+ characters"></label>
+        <div class="row">
+          <button class="btn" onclick="auth('login')">Login</button>
+          <button class="btn btn-ghost" onclick="auth('register')">Register</button>
+          <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+        <p class="form-msg" id="authMsg" role="status"></p>
+      </div>
+
+      <div class="card dash-card">
+        <div class="dash-stats" id="dashStats"></div>
+        <div class="dash-tools">
+          <input id="q" placeholder="Search name, service, code…" oninput="loadRecords()">
+          <select id="statusFilter" onchange="loadRecords()">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="done">Done</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="records"><p class="muted">Login to see bookings.</p></div>
+      </div>
+    </div>
+
+    <div class="card proof">
+      <h3>What this proves — full-stack, end to end</h3>
+      <ul>
+        <li><b>REST API</b> — GET / POST / PATCH / DELETE with validation and double-booking protection</li>
+        <li><b>Database</b> — bookings persist after refresh; availability is computed from real records</li>
+        <li><b>Auth</b> — hashed passwords (scrypt), signed HttpOnly session cookie, admin-only customer data</li>
+        <li><b>Dashboard</b> — search, status workflow and live revenue statistics</li>
+      </ul>
+      <p class="muted small">Honest note: self-made concept demo, not paid client work. Demo data resets from time to time, so an old admin login may need re-registering.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Saadia's Studio &amp; Salon</b> — concept demo · Built by <a href="https://saniasarwar.vercel.app/">Sania Sarwar</a>, Web Developer</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
