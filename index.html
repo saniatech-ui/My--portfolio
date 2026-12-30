@@ -27,34 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   
   <style>a svg,button svg{width:1rem;height:1rem;max-width:1rem;max-height:1rem}.monogram-svg{width:4rem;height:4rem;max-width:4rem;max-height:4rem}</style>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#08080A',
-            charcoal: '#111115',
-            elevated: '#17171D',
-            champagne: '#D4AF37',
-            champagneLight: '#E8CC75',
-            cream: '#F4F1EA',
-            silver: '#9CA3AF',
-            emeraldStatus: '#10B981',
-          },
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          backgroundImage: {
-            'radial-gold': 'radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, rgba(8, 8, 10, 0) 65%)',
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Layout CSS is compiled into style.css (no CDN runtime dependency) -->
 
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css" />
@@ -76,7 +49,7 @@
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-silver">
         <a href="#work" class="hover:text-champagne transition-colors">Work</a>
-        <a href="#arsenal" class="hover:text-champagne transition-colors">Arsenal</a>
+        <a href="#skills" class="hover:text-champagne transition-colors">Skills</a>
         <a href="#writing" class="hover:text-champagne transition-colors">Copywriting</a>
         <a href="#about" class="hover:text-champagne transition-colors">About</a>
         <a href="#pricing" class="hover:text-champagne transition-colors">Pricing</a>
@@ -127,7 +100,7 @@
 
           <!-- Primary & Secondary CTAs -->
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagneLight transition-all shadow-lg shadow-champagne/10">
+            <a href="/fullstack-apps/" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagneLight transition-all shadow-lg shadow-champagne/10">
               <span>Explore Full-Stack Demos</span>
               <svg width="16" height="16" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </a>
@@ -142,13 +115,13 @@
               <span>LinkedIn</span>
             </a>
           </div>
-        </div>
-
           <div class="grid grid-cols-3 gap-3 max-w-2xl pt-1 text-center">
             <div class="p-3 rounded-xl border border-white/10 bg-charcoal/70"><p class="font-serif text-2xl text-champagne">9</p><p class="text-[11px] font-mono text-silver uppercase">Live Builds</p></div>
             <div class="p-3 rounded-xl border border-white/10 bg-charcoal/70"><p class="font-serif text-2xl text-champagne">REST</p><p class="text-[11px] font-mono text-silver uppercase">Node.js APIs</p></div>
             <div class="p-3 rounded-xl border border-white/10 bg-charcoal/70"><p class="font-serif text-2xl text-champagne">Admin</p><p class="text-[11px] font-mono text-silver uppercase">Dashboards</p></div>
           </div>
+        </div>
+
         <!-- Right Column: Executive Specialist Dossier Card -->
         <div class="lg:col-span-4">
           <div class="spotlight-card rounded-2xl p-6 space-y-5">
@@ -245,7 +218,7 @@
       <!-- Honesty Note -->
       <div class="mb-10 p-4 sm:p-5 rounded-xl bg-champagne/[0.06] border border-champagne/25 text-xs sm:text-sm text-cream/90 leading-relaxed reveal-item">
         <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Honesty Note:</strong>
-        Every build below is a self-initiated concept demo, created independently to demonstrate exactly what a paying client receives — the design, code, copy, and interactive features are all real and live. The businesses shown are demo subjects, not paying clients, and no results or testimonials are claimed for them.
+        Every build below is a self-made concept demo with real, live code — the businesses shown are demo subjects, not paying clients, and no results or testimonials are claimed.
       </div>
 
       <!-- 8 CONCEPT DEMO PROJECTS GRID (STRICTLY ORDERED 1 TO 8) -->
@@ -264,13 +237,10 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               PulseMetrics AI — Automated Website SEO &amp; Business Data Engine
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#10231c,#0b1512 60%,#1d3a2a)" aria-hidden="true"><span class="preview-mono">PM</span><span class="preview-label">SEO audit · CSV reports</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: e-commerce brands and marketing agencies waste hours manually cleaning messy CSV data and auditing websites for technical SEO and conversion gaps — this demo imagines a tool that does that work automatically.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Engineered a dual-mode intelligence platform combining a Python Pandas/BeautifulSoup4 audit pipeline with real-time client-side CSV parsing, interactive Chart.js visualizations, and direct-response copy diagnostics.
@@ -317,13 +287,10 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               2B Vision Technologies — Global Enterprise B2B Software &amp; LIS Portal
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#17171d,#0c0c10 60%,#2a2110)" aria-hidden="true"><span class="preview-mono">2B</span><span class="preview-label">B2B portal · scope estimator</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: a growing software house needs an authoritative global web presence that turns US and international visitors into qualified technical consultations, instead of a dated, static brochure site.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Architected a Midnight Obsidian &amp; Sovereign Gold B2B portal featuring executive positioning, sample endorsement sections written as demo content, and an interactive Project &amp; Team Scope Configurator with direct WhatsApp enquiry routing.
@@ -370,13 +337,10 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               Smart Real Estate Lahore — Luxury Property &amp; Overseas Investment Portal
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#241c10,#12100b 60%,#3a2c14)" aria-hidden="true"><span class="preview-mono">SR</span><span class="preview-label">Property portal · ROI simulator</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: overseas Pakistani investors (UK, USA, UAE) researching DHA Lahore property need currency clarity in PKR/USD/AED and a way to model projected returns before committing.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Built an architectural limestone-and-bronze luxury property portal featuring a live PKR/USD/AED currency switcher, multi-parameter asset filtering, HD YouTube site walkthrough integration, and an interactive 1–5 year Capital Appreciation &amp; Rental Yield Simulator.
@@ -423,13 +387,10 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               Dream Smile Dental Clinic — Boutique Clinical Wellness &amp; Cosmetic Dentistry
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#0e2018,#0a1410 60%,#173527)" aria-hidden="true"><span class="preview-mono">DS</span><span class="preview-label">Dental clinic · WhatsApp booking</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: dental patients searching on mobile often cannot quickly find clear procedure details or an easy way to book a consultation with the lead clinician.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Designed a calm Botanical Emerald &amp; Alabaster clinical wellness experience spotlighting the lead clinician, with filterable cosmetic/restorative treatments, a sample patient-reviews section written as demo content, and 2-click WhatsApp slot reservation.
@@ -474,15 +435,12 @@
             </div>
 
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
-              Saadia’s Studio &amp; Salon — Haute Couture Bridal Atelier
+              Saadia’s Studio &amp; Salon — Bridal Website (same demo salon as 09)
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#2a1420,#160b11 60%,#42202f)" aria-hidden="true"><span class="preview-mono">SS</span><span class="preview-label">Bridal salon website · lookbook</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: a Johar Town bridal studio needs a website that reflects bespoke couture artistry rather than a generic salon template.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Crafted a dark-velvet and rose-champagne editorial experience featuring an asymmetric atelier story, filterable couture service menu, curated bridal lookbook, and a custom bridal date reservation modal.
@@ -529,13 +487,10 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               TechVault AI — Curated AI Tools &amp; Tech Hardware Discovery Platform
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#101a2a,#0a0f18 60%,#1a2c47)" aria-hidden="true"><span class="preview-mono">TV</span><span class="preview-label">AI tools · product discovery</span><span class="preview-tag">Concept preview</span></div>
 
             <!-- Structured Challenge -> Solution -> What This Demo Shows (Concept Demo) -->
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: creators and remote founders struggle to compare AI software and creator hardware without sifting through cluttered review blogs.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 Built a fast, category-filtered discovery directory with real-time search, scannable benefit-led product breakdowns, and streamlined buyer action flows.
@@ -582,12 +537,9 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               Never-Miss System — AI Enquiry Assistant for Clinics &amp; Salons
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#12241f,#0a1512 60%,#1e3d33)" aria-hidden="true"><span class="preview-mono">NM</span><span class="preview-label">Missed-call reply · morning report</span><span class="preview-tag">Concept preview</span></div>
 
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: 37% of salon &amp; spa calls go unanswered, and 82% of those misses happen during business hours (Zenoti, 2025) — and patients say so in public reviews. Every missed call is a booking that quietly goes to a competitor.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 When a call or message is missed, the customer instantly gets a WhatsApp/text reply. An AI assistant answers common questions and helps them book, unanswered enquiries get automatic follow-ups, and the owner gets a simple morning report.
@@ -632,12 +584,9 @@
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
               AI Salon Booking &amp; FAQ Chatbot
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#2a1a24,#170e14 60%,#452a3a)" aria-hidden="true"><span class="preview-mono">AZ</span><span class="preview-label">Roman Urdu + English chatbot</span><span class="preview-tag">Concept preview</span></div>
 
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                Concept brief: salon staff answer the same questions all day — prices, timings, location — and appointment details get missed when the salon is busy or closed.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 A working chatbot demo that replies in the customer&rsquo;s language (Roman Urdu or English), answers services, sample prices, opening hours and location questions instantly, and collects appointment requests step by step — service, date, time, name and phone.
@@ -683,13 +632,10 @@
               <span class="text-[11px] font-mono text-silver">09 / Concept Demo</span>
             </div>
             <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
-              Salon Booking + Admin Dashboard (Full-Stack)
+              Saadia Salon Booking + Admin Dashboard — Full-Stack (same demo salon as 05)
             </h3>
+            <div class="preview-panel" style="background:linear-gradient(135deg,#1d1626,#100c17 60%,#2f2342)" aria-hidden="true"><span class="preview-mono">SB</span><span class="preview-label">Booking system · admin dashboard</span><span class="preview-tag">Concept preview</span></div>
             <div class="p-4 sm:p-5 rounded-xl bg-obsidian/75 border border-white/[0.07] space-y-3 text-xs sm:text-sm leading-relaxed">
-              <p class="text-silver">
-                <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Challenge (Concept Brief):</strong>
-                A salon website that only looks good is not enough — bookings must be saved, staff must log in securely, and every appointment must be confirmable from one dashboard.
-              </p>
               <p class="text-cream/95">
                 <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Solution:</strong>
                 A complete full-stack system: booking form, Node.js REST API, register/login with hashed passwords and secure session cookies, database records, search, status updates and dashboard statistics.
@@ -721,10 +667,10 @@
     </section>
 
     <!-- ==================== TECHNICAL & STRATEGIC ARSENAL ==================== -->
-    <section id="arsenal" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-t border-white/[0.07]">
+    <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-t border-white/[0.07]">
       <div class="mb-12 reveal-item">
         <p class="font-mono text-xs uppercase tracking-widest text-champagne mb-2">02 / Core Capabilities</p>
-        <h2 class="font-serif text-4xl sm:text-5xl text-cream">Technical &amp; <span class="italic text-champagne">Strategic Arsenal</span></h2>
+        <h2 class="font-serif text-4xl sm:text-5xl text-cream">Technical &amp; <span class="italic text-champagne">Strategic Skills</span></h2>
         <p class="text-sm text-silver mt-2 max-w-2xl">
           An integrated workflow uniting full-stack engineering — frontend, backend APIs, auth and dashboards — with conversion copywriting and Python data automation.
         </p>
@@ -747,8 +693,8 @@
             <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>CSS3 &amp; Editorial Layout Systems</li>
             <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>JavaScript ES6+ &amp; Interactive Booking Flows</li>
             <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Node.js REST APIs (GET · POST · PATCH · DELETE)</li>
-            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Auth, Sessions &amp; Admin Dashboards</li>
-            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Database Records &amp; Serverless Deployment (Vercel)</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Login with scrypt-hashed passwords &amp; signed HttpOnly cookie sessions</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>Saved records &amp; admin dashboards · Git/GitHub · Vercel serverless deployment</li>
           </ul>
         </div>
 
@@ -1061,7 +1007,7 @@
       <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-champagne/[0.06] border border-champagne/25 reveal-item space-y-2">
         <p class="text-sm text-cream/95 leading-relaxed">
           <strong class="text-champagne font-mono uppercase text-[11px] tracking-wider mr-1.5">Limited Project Slots:</strong>
-          I take on a limited number of projects at a time so every build gets full focus. Current launch pricing is <strong class="text-cream">30% below regular rates</strong> on any package above.
+          I take on a limited number of projects at a time so every build gets full focus. Packages 04–06 show their regular setup price beside the current launch price; packages 01–03 are already at their launch starting price. The price you see is the price you start from — no extra discount is added on top.
         </p>
         <p class="text-xs sm:text-sm text-silver leading-relaxed">
           Based in Pakistan? Local PKR rates are available — message me on WhatsApp for a quote in rupees.
@@ -1129,6 +1075,8 @@
                   <option value="Landing Page Package (from $149)">Landing Page Package (from $149)</option>
                   <option value="Business Website Package (from $349)">Business Website Package (from $349)</option>
                   <option value="Copywriting Rewrite Package (from $99)">Copywriting Rewrite Package (from $99)</option>
+                  <option value="Never-Miss System Package (from $249 setup)">Never-Miss System Package (from $249 setup)</option>
+                  <option value="Get-Paid System Package (from $179 setup)">Get-Paid System Package (from $179 setup)</option>
                   <option value="Website AI Chatbot Widget Package (from $149 setup)">Website AI Chatbot Widget Package (from $149 setup)</option>
                   <option value="Full Website Build (Architecture + Code + Copy)">Full Website Build (Architecture + Code + Copy)</option>
                   <option value="SaaS / B2B Portal Frontend Development">SaaS / B2B Portal Frontend Development</option>
